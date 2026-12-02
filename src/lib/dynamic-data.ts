@@ -1,0 +1,144 @@
+import { and, asc, desc, eq } from "drizzle-orm";
+import { cache } from "react";
+import { db } from "@/db/client";
+import { appsCatalog, pagesContent, siteSettings } from "@/db/schema";
+import {
+  DESKTOP_KEYS,
+  PLATFORM_KEYS,
+  type PlatformKey,
+  platformsOf,
+} from "@/lib/platforms";
+import type { AppCategory, Item } from "@/types/apps";
+
+/** Convert an apps_catalog row into the shape the public site uses. */
+export function formatAppItem(row: typeof appsCatalog.$inferSelect): Item {
+  const availability = row.availability || {};
+  return {
+    slug: row.slug,
+    title: row.title,
+    description: row.description,
+    longDescription: row.longDescription || undefined,
+    category: row.category === "game" ? "game" : "app",
+    version: row.version || null,
+    versionMode: (row.versionMode as "beta" | "public") || "public",
+    icon: row.icon,
+    buttonText: row.buttonText || undefined,
+    keywords: row.keywords || [],
+    operatingSystem: row.operatingSystem || undefined,
+    applicationCategory: row.applicationCategory || undefined,
+    platforms: platformsOf(availability),
+    availability,
+    github: row.github || {},
+    isFeatured: row.isFeatured ?? false,
+    sortOrder: row.sortOrder ?? 0,
+    privacyPolicy: row.privacyPolicy || undefined,
+    termsOfService: row.termsOfService || undefined,
+    supportEmail: row.supportEmail || undefined,
+    updatedAt: row.updatedAt ? row.updatedAt.toISOString() : undefined,
+  };
+}
+
+/** Platform filter: a single platform, or "desktop" for macOS, Windows and Linux. */
+export type PlatformFilter = PlatformKey | "desktop";
+
+const matchesPlatform = (item: Item, filter: PlatformFilter) =>
+  filter === "desktop"
+    ? item.platforms.some((p) => DESKTOP_KEYS.includes(p))
+    : item.platforms.includes(filter);
+
+/** All active apps and games in display order. Cached per request. */
+export const getActiveApps = cache(async (): Promise<Item[]> => {
+  try {
+    const rows = await db
+      .select()
+      .from(appsCatalog)
+      .where(eq(appsCatalog.isActive, true))
+      .orderBy(asc(appsCatalog.sortOrder), desc(appsCatalog.createdAt));
+    return rows.map(formatAppItem);
+  } catch (error) {
+    console.error("Error fetching apps from DB:", error);
+    return [];
+  }
+});
+
+export async function getDynamicApps(
+  options: {
+    platform?: PlatformFilter;
+    category?: AppCategory;
+    featured?: boolean;
+  } = {},
+): Promise<Item[]> {
+  const { platform, category, featured } = options;
+  const apps = await getActiveApps();
+  return apps.filter(
+    (app) =>
+      (!platform || matchesPlatform(app, platform)) &&
+      (!category || app.category === category) &&
+      (featured === undefined || app.isFeatured === featured),
+  );
+}
+
+export async function getFeaturedDynamicApps(limit = 12): Promise<Item[]> {
+  const apps = await getDynamicApps({ featured: true });
+  return apps.slice(0, limit);
+}
+
+export async function getDynamicAppBySlug(slug: string): Promise<Item | null> {
+  const clean = slug.trim().toLowerCase();
+  const apps = await getActiveApps();
+  return apps.find((app) => app.slug.toLowerCase() === clean) ?? null;
+}
+
+export interface CategoryCounts {
+  all: number;
+  platforms: Record<PlatformKey, number>;
+}
+
+/** Per-category counts that drive the sidebar: a platform with nothing published is hidden. */
+export type CatalogCounts = Record<AppCategory, CategoryCounts>;
+
+export async function getCatalogCounts(): Promise<CatalogCounts> {
+  const apps = await getActiveApps();
+  const empty = (): CategoryCounts => ({
+    all: 0,
+    platforms: Object.fromEntries(PLATFORM_KEYS.map((k) => [k, 0])) as Record<
+      PlatformKey,
+      number
+    >,
+  });
+  const counts: CatalogCounts = { app: empty(), game: empty() };
+  for (const item of apps) {
+    const bucket = counts[item.category];
+    bucket.all += 1;
+    for (const p of item.platforms) bucket.platforms[p] += 1;
+  }
+  return counts;
+}
+
+export async function getDynamicPageContent(slug: string) {
+  try {
+    const rows = await db
+      .select()
+      .from(pagesContent)
+      .where(eq(pagesContent.slug, slug))
+      .limit(1);
+
+    if (rows.length === 0) return null;
+    return rows[0];
+  } catch (error) {
+    console.error(`Error fetching page ${slug} from DB:`, error);
+    return null;
+  }
+}
+
+export const getDynamicSiteSettings = cache(
+  async (): Promise<Record<string, string>> => {
+    try {
+      const rows = await db.select().from(siteSettings);
+      return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+    } catch (error) {
+      console.error("Error fetching site settings from DB:", error);
+      return {};
+    }
+  },
+);

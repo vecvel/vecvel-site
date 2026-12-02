@@ -1,0 +1,28 @@
+name: Bug report
+description: Something on vecvel.com doesn't work as expected
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The URL where it happens.
+      placeholder: https://vecvel.com/apps/salescheck
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on iPhone 15, iOS 18
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or other details
