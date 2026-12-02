@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with one of our apps
+    url: https://vecvel.com/apps
+    about: Each app page has a support form for questions about that app.
+  - name: Report a security problem
+    url: https://github.com/vecvel/vecvel-site/security/advisories/new
+    about: Please report vulnerabilities privately.
