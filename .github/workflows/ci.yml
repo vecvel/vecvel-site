@@ -36,3 +36,6 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # next build typechecks again; the default ~2 GB heap is not enough on runners
+          NODE_OPTIONS: --max-old-space-size=6144
