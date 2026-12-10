@@ -29,10 +29,7 @@ function shorten(text: string, max: number) {
 
 /** 1200x630 share card for an app or game page: icon, name, description and platforms. */
 export async function itemOgImage(slug: string) {
-  const [item, logo] = await Promise.all([
-    getDynamicAppBySlug(slug),
-    imageDataUrl("/logo.png"),
-  ]);
+  const item = await getDynamicAppBySlug(slug);
   const icon = item ? await imageDataUrl(item.icon) : null;
 
   return new ImageResponse(
@@ -145,14 +142,30 @@ export async function itemOgImage(slug: string) {
             color: "#a3a3a3",
           }}
         >
-          {logo ? (
-            // biome-ignore lint/performance/noImgElement: rendered to an image, not a page
-            <img src={logo} alt="" width={44} height={44} />
-          ) : null}
+          <svg
+            width={44}
+            height={44}
+            viewBox="0 0 1022 1022"
+            role="img"
+            aria-label="Vecvel"
+          >
+            <circle cx="511" cy="511" r="511" fill="#000" />
+            <polygon
+              points="245,693 462,283 528,404 574,323 775,693"
+              fill="#fff"
+            />
+          </svg>
           vecvel.com
         </div>
       </div>
     </div>,
-    SIZE,
+    {
+      ...SIZE,
+      // Let Vercel's edge keep finished cards so a share doesn't re-render one.
+      headers: {
+        "Cache-Control":
+          "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+      },
+    },
   );
 }
