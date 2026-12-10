@@ -159,9 +159,7 @@ const loadSiteSettings = unstable_cache(
   async (): Promise<Record<string, string>> => {
     const rows = await db.select().from(siteSettings);
     return Object.fromEntries(
-      rows
-        .filter((r) => !isPrivateSetting(r.key))
-        .map((r) => [r.key, r.value]),
+      rows.filter((r) => !isPrivateSetting(r.key)).map((r) => [r.key, r.value]),
     );
   },
   ["site-settings"],
