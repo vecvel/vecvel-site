@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import AppLegalPage from "@/components/pages/app-legal";
 import AppSupportPage from "@/components/pages/app-support";
-import { APP_NAME, WEB_URL } from "@/data/constants";
+import { APP_NAME, SOCIAL_HANDLE, WEB_URL } from "@/data/constants";
 import {
   getAppPrivacyPolicy,
   getAppTermsOfService,
@@ -68,10 +68,20 @@ export async function itemMetadata(
       ? item.keywords
       : [item.title.toLowerCase(), brand.toLowerCase()],
     alternates: { canonical },
+    // The share image comes from opengraph-image.tsx in the route folder.
+    // Setting twitter here also stops X from falling back to the site-wide card.
     openGraph: {
+      type: "website",
+      url: canonical,
+      siteName: brand,
       title: item.title,
       description: item.description,
-      images: [item.icon],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: SOCIAL_HANDLE,
+      title: item.title,
+      description: item.description,
     },
   };
 }
