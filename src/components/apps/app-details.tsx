@@ -4,7 +4,7 @@ import { AppIcon } from "./app-icon";
 import { AppLegalLinks } from "./app-legal-links";
 import { AppLongDescription } from "./app-long-description";
 import { BetaSteps } from "./beta-steps";
-import { GithubGrid } from "./github-grid";
+import { GithubGrid, hasGithubLinks } from "./github-grid";
 import { PlatformGrid } from "./platform-grid";
 
 export function AppDetails({ app }: { app: Item }) {
@@ -22,17 +22,23 @@ export function AppDetails({ app }: { app: Item }) {
           </div>
         </div>
 
-        <div className="space-y-2">
-          <h2 className="text-xs font-medium text-muted-foreground">
-            Available on
-          </h2>
-          <PlatformGrid app={app} />
-        </div>
+        {app.platforms.length > 0 ? (
+          <div className="space-y-2">
+            <h2 className="text-xs font-medium text-muted-foreground">
+              Available on
+            </h2>
+            <PlatformGrid app={app} />
+          </div>
+        ) : null}
 
-        <div className="space-y-2">
-          <h2 className="text-xs font-medium text-muted-foreground">GitHub</h2>
-          <GithubGrid app={app} />
-        </div>
+        {hasGithubLinks(app) ? (
+          <div className="space-y-2">
+            <h2 className="text-xs font-medium text-muted-foreground">
+              GitHub
+            </h2>
+            <GithubGrid app={app} />
+          </div>
+        ) : null}
 
         <AppLegalLinks item={app} onSurface />
       </section>

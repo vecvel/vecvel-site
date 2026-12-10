@@ -1,6 +1,5 @@
 import { ExternalLink } from "lucide-react";
 import type { ComponentType } from "react";
-import { cn } from "@/lib/utils";
 
 interface LinkTileProps {
   icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
@@ -10,10 +9,8 @@ interface LinkTileProps {
   action: string;
   /** Button text on narrow screens. */
   shortAction: string;
-  /** Shown instead of the button when there is no link. */
-  emptyText: string;
-  /** Dims the label when the item does not exist at all. */
-  dimmed?: boolean;
+  /** Shown instead of the button when there is no link yet. */
+  emptyText?: string;
 }
 
 /** One tile in the "Available on" and "GitHub" grids: a button, or a short status. */
@@ -23,16 +20,10 @@ export function LinkTile({
   href,
   action,
   shortAction,
-  emptyText,
-  dimmed,
+  emptyText = "Coming soon",
 }: LinkTileProps) {
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-3 rounded-sm bg-surface-field p-3",
-        dimmed && "text-muted-foreground",
-      )}
-    >
+    <div className="flex flex-col gap-3 rounded-sm bg-surface-field p-3">
       <span className="flex items-center gap-2 text-sm font-medium">
         <Icon aria-hidden className="h-4 w-4" />
         {label}
