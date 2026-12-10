@@ -98,23 +98,19 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* A #products link scrolls only once: the hash is unchanged on the next click. */}
               <Button
-                asChild
+                type="button"
                 size="lg"
+                onClick={() =>
+                  document
+                    .getElementById("products")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
                 className="rounded-sm font-semibold gap-2 shadow-xs text-sm sm:text-base px-5 py-2.5"
               >
-                <Link href="#products">
-                  <span>Explore Products</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="rounded-sm font-semibold text-sm sm:text-base px-5 py-2.5 border-0 bg-background/70"
-              >
-                <Link href="/contact">Contact Team</Link>
+                <span>Explore Products</span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
               <Button
                 asChild
