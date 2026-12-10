@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { pagesContent } from "@/db/schema";
 import { withAdminAuth } from "@/lib/admin-middleware";
+import { expireCache } from "@/lib/cache-tags";
 
 export const GET = withAdminAuth(async () => {
   try {
@@ -48,6 +49,7 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
       })
       .returning();
 
+    expireCache("pages");
     return NextResponse.json(newPage, { status: 201 });
   } catch (error: any) {
     console.error("Create page error:", error);

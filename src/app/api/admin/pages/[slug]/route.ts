@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { pagesContent } from "@/db/schema";
 import { withAdminAuth } from "@/lib/admin-middleware";
+import { expireCache } from "@/lib/cache-tags";
 
 export const GET = withAdminAuth(
   async (
@@ -71,6 +72,7 @@ export const PUT = withAdminAuth(
         );
       }
 
+      expireCache("pages");
       return NextResponse.json(updated);
     } catch (error) {
       console.error("Update page error:", error);
@@ -90,6 +92,7 @@ export const DELETE = withAdminAuth(
     try {
       const { slug } = await params;
       await db.delete(pagesContent).where(eq(pagesContent.slug, slug));
+      expireCache("pages");
       return NextResponse.json({ success: true });
     } catch (error) {
       console.error("Delete page error:", error);

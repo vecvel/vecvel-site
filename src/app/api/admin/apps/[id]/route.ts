@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { appsCatalog } from "@/db/schema";
 import { withAdminAuth } from "@/lib/admin-middleware";
+import { expireCache } from "@/lib/cache-tags";
 import {
   platformsOf,
   sanitizeAvailability,
@@ -106,6 +107,7 @@ export const PUT = withAdminAuth(
         return NextResponse.json({ message: "App not found" }, { status: 404 });
       }
 
+      expireCache("catalog");
       return NextResponse.json(updated);
     } catch (error) {
       console.error("Update app error:", error);
@@ -164,6 +166,7 @@ export const PATCH = withAdminAuth(
         return NextResponse.json({ message: "App not found" }, { status: 404 });
       }
 
+      expireCache("catalog");
       return NextResponse.json(updated);
     } catch (error) {
       console.error("Patch app error:", error);
@@ -183,6 +186,7 @@ export const DELETE = withAdminAuth(
     try {
       const { id } = await params;
       await db.delete(appsCatalog).where(eq(appsCatalog.id, id));
+      expireCache("catalog");
       return NextResponse.json({ success: true });
     } catch (error) {
       console.error("Delete app error:", error);

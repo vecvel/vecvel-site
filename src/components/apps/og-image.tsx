@@ -161,10 +161,10 @@ export async function itemOgImage(slug: string) {
     </div>,
     {
       ...SIZE,
-      // Let Vercel's edge keep finished cards so a share doesn't re-render one.
+      // The URL carries the app's last edit time, so a card never changes at
+      // its URL and Vercel's edge can keep it.
       headers: {
-        "Cache-Control":
-          "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        "Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable",
       },
     },
   );

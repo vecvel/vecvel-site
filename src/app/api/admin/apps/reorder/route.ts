@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { appsCatalog } from "@/db/schema";
 import { withAdminAuth } from "@/lib/admin-middleware";
+import { expireCache } from "@/lib/cache-tags";
 
 export const POST = withAdminAuth(async (request: NextRequest) => {
   try {
@@ -28,6 +29,7 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
       ),
     );
 
+    expireCache("catalog");
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Reorder apps error:", error);

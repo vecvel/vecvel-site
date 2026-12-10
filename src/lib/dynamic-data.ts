@@ -1,4 +1,5 @@
 import { and, asc, desc, eq } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { db } from "@/db/client";
 import { appsCatalog, pagesContent, siteSettings } from "@/db/schema";
@@ -46,15 +47,28 @@ const matchesPlatform = (item: Item, filter: PlatformFilter) =>
     ? item.platforms.some((p) => DESKTOP_KEYS.includes(p))
     : item.platforms.includes(filter);
 
-/** All active apps and games in display order. Cached per request. */
-export const getActiveApps = cache(async (): Promise<Item[]> => {
-  try {
+// Public data is cached across requests and tagged; admin writes expire the
+// tags (see lib/cache-tags.ts), and an hour is the backstop. Errors are thrown
+// inside the cached functions so a failed query is never cached as empty.
+const CACHE_SECONDS = 3600;
+
+const loadActiveApps = unstable_cache(
+  async (): Promise<Item[]> => {
     const rows = await db
       .select()
       .from(appsCatalog)
       .where(eq(appsCatalog.isActive, true))
       .orderBy(asc(appsCatalog.sortOrder), desc(appsCatalog.createdAt));
     return rows.map(formatAppItem);
+  },
+  ["active-apps"],
+  { tags: ["catalog"], revalidate: CACHE_SECONDS },
+);
+
+/** All active apps and games in display order. */
+export const getActiveApps = cache(async (): Promise<Item[]> => {
+  try {
+    return await loadActiveApps();
   } catch (error) {
     console.error("Error fetching apps from DB:", error);
     return [];
@@ -115,27 +129,50 @@ export async function getCatalogCounts(): Promise<CatalogCounts> {
   return counts;
 }
 
-export async function getDynamicPageContent(slug: string) {
-  try {
+const loadPageContent = unstable_cache(
+  async (slug: string) => {
     const rows = await db
       .select()
       .from(pagesContent)
       .where(eq(pagesContent.slug, slug))
       .limit(1);
+    return rows[0] ?? null;
+  },
+  ["page-content"],
+  { tags: ["pages"], revalidate: CACHE_SECONDS },
+);
 
-    if (rows.length === 0) return null;
-    return rows[0];
+export async function getDynamicPageContent(slug: string) {
+  try {
+    return await loadPageContent(slug);
   } catch (error) {
     console.error(`Error fetching page ${slug} from DB:`, error);
     return null;
   }
 }
 
+// Keys like GOOGLE_CLIENT_SECRET hold credentials (stored by lib/google-drive).
+// Public settings use lowercase keys, so upper-case ones never leave the server.
+const isPrivateSetting = (key: string) => /^[A-Z0-9_]+$/.test(key);
+
+const loadSiteSettings = unstable_cache(
+  async (): Promise<Record<string, string>> => {
+    const rows = await db.select().from(siteSettings);
+    return Object.fromEntries(
+      rows
+        .filter((r) => !isPrivateSetting(r.key))
+        .map((r) => [r.key, r.value]),
+    );
+  },
+  ["site-settings"],
+  { tags: ["site-settings"], revalidate: CACHE_SECONDS },
+);
+
+/** Public site settings, without stored credentials. */
 export const getDynamicSiteSettings = cache(
   async (): Promise<Record<string, string>> => {
     try {
-      const rows = await db.select().from(siteSettings);
-      return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+      return await loadSiteSettings();
     } catch (error) {
       console.error("Error fetching site settings from DB:", error);
       return {};

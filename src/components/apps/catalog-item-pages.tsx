@@ -51,38 +51,57 @@ export async function itemMetadata(
   if (!item) return { title: `Not found - ${brand}` };
 
   const canonical = `${itemPath(item)}${sub ? `/${sub}` : ""}`;
+  // Versioned by the last edit, so previews refresh after a change in the admin.
+  const version = item.updatedAt ? Date.parse(item.updatedAt) : 0;
+  const image = {
+    url: `/og/${item.slug}?v=${version}`,
+    width: 1200,
+    height: 630,
+    alt: `${item.title} on ${brand}`,
+  };
+  const shareTitle = sub
+    ? `${item.title} - ${SUBPAGE_TITLES[sub]}`
+    : item.title;
+  const description = sub
+    ? sub === "support"
+      ? `Support, bug reports and questions for ${item.title}.`
+      : `Official ${SUBPAGE_TITLES[sub]} for ${item.title} by ${brand}.`
+    : item.description;
+  // Setting twitter here also stops X from falling back to the site-wide card.
+  const share = {
+    openGraph: {
+      type: "website" as const,
+      url: canonical,
+      siteName: brand,
+      title: shareTitle,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      site: SOCIAL_HANDLE,
+      title: shareTitle,
+      description,
+      images: [image],
+    },
+  };
+
   if (sub) {
     return {
       title: `${item.title} - ${SUBPAGE_TITLES[sub]} - ${brand}`,
-      description:
-        sub === "support"
-          ? `Support, bug reports and questions for ${item.title}.`
-          : `Official ${SUBPAGE_TITLES[sub]} for ${item.title} by ${brand}.`,
+      description,
       alternates: { canonical },
+      ...share,
     };
   }
   return {
     title: `${item.title} for ${formatPlatformList(item.platforms)} - ${brand}`,
-    description: item.description,
+    description,
     keywords: item.keywords?.length
       ? item.keywords
       : [item.title.toLowerCase(), brand.toLowerCase()],
     alternates: { canonical },
-    // The share image comes from opengraph-image.tsx in the route folder.
-    // Setting twitter here also stops X from falling back to the site-wide card.
-    openGraph: {
-      type: "website",
-      url: canonical,
-      siteName: brand,
-      title: item.title,
-      description: item.description,
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: SOCIAL_HANDLE,
-      title: item.title,
-      description: item.description,
-    },
+    ...share,
   };
 }
 

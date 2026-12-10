@@ -5,6 +5,7 @@ import { google } from "googleapis";
 import { Readable } from "stream";
 import { db } from "@/db/client";
 import { siteSettings } from "@/db/schema";
+import { expireCache } from "@/lib/cache-tags";
 
 type OAuth2Client = InstanceType<typeof google.auth.OAuth2>;
 
@@ -40,10 +41,12 @@ export async function saveSetting(
       updatedAt: new Date(),
     });
   }
+  expireCache("site-settings");
 }
 
 export async function deleteSetting(key: string): Promise<void> {
   await db.delete(siteSettings).where(eq(siteSettings.key, key));
+  expireCache("site-settings");
 }
 
 export async function getOAuth2Client(): Promise<OAuth2Client | null> {

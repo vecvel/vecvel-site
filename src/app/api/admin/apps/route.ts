@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { appsCatalog } from "@/db/schema";
 import { withAdminAuth } from "@/lib/admin-middleware";
+import { expireCache } from "@/lib/cache-tags";
 import {
   platformsOf,
   sanitizeAvailability,
@@ -125,6 +126,7 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
       })
       .returning();
 
+    expireCache("catalog");
     return NextResponse.json(newApp, { status: 201 });
   } catch (error: any) {
     console.error("Create app error:", error);
