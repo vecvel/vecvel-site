@@ -392,10 +392,10 @@ export default function ContactMessagesAdminPage() {
 
       {selectedMessage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-card border border-border rounded max-w-xl w-full p-6 shadow-2xl space-y-6">
-            <div className="flex items-start justify-between border-b border-border pb-4">
-              <div>
-                <h3 className="text-xl font-bold">
+          <div className="bg-card border border-border rounded max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-6">
+            <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
+              <div className="min-w-0">
+                <h3 className="text-xl font-bold [overflow-wrap:anywhere]">
                   {selectedMessage.subject || "Contact Inquiry"}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
@@ -416,14 +416,16 @@ export default function ContactMessagesAdminPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded bg-muted/40 border border-border">
                 <div className="flex items-center gap-2">
                   <HiOutlineUser className="h-4 w-4 text-muted-foreground shrink-0" />
-                  <span className="font-semibold">{selectedMessage.name}</span>
+                  <span className="min-w-0 font-semibold [overflow-wrap:anywhere]">
+                    {selectedMessage.name}
+                  </span>
                 </div>
                 {selectedMessage.email && (
                   <div className="flex items-center gap-2">
                     <HiOutlineEnvelope className="h-4 w-4 text-muted-foreground shrink-0" />
                     <a
                       href={`mailto:${selectedMessage.email}`}
-                      className="text-primary hover:underline truncate"
+                      className="min-w-0 text-primary hover:underline truncate"
                     >
                       {selectedMessage.email}
                     </a>
@@ -432,7 +434,9 @@ export default function ContactMessagesAdminPage() {
                 {selectedMessage.mobile && (
                   <div className="flex items-center gap-2">
                     <HiOutlinePhone className="h-4 w-4 text-muted-foreground shrink-0" />
-                    <span>{selectedMessage.mobile}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      {selectedMessage.mobile}
+                    </span>
                   </div>
                 )}
                 <div className="flex items-center gap-2">
@@ -444,12 +448,12 @@ export default function ContactMessagesAdminPage() {
               </div>
 
               {selectedMessage.appName && (
-                <div className="flex items-center justify-between p-3 rounded bg-primary/5 border border-primary/20">
-                  <div>
+                <div className="flex items-center justify-between gap-3 p-3 rounded bg-primary/5 border border-primary/20">
+                  <div className="min-w-0">
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                       Associated App / Game:
                     </span>
-                    <div className="text-sm font-bold text-foreground">
+                    <div className="text-sm font-bold text-foreground [overflow-wrap:anywhere]">
                       {selectedMessage.appName}{" "}
                       {selectedMessage.platform && (
                         <span className="capitalize text-xs font-normal text-muted-foreground">
@@ -463,7 +467,7 @@ export default function ContactMessagesAdminPage() {
                       href={`/apps/${selectedMessage.appSlug}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs text-primary underline font-medium hover:text-primary/80"
+                      className="shrink-0 text-xs text-primary underline font-medium hover:text-primary/80"
                     >
                       View App Page &rarr;
                     </a>
@@ -475,7 +479,7 @@ export default function ContactMessagesAdminPage() {
                 <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
                   Message Body
                 </h4>
-                <div className="p-4 rounded border border-input bg-background text-sm leading-relaxed whitespace-pre-wrap">
+                <div className="p-4 rounded border border-input bg-background text-sm leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
                   {selectedMessage.message}
                 </div>
               </div>
