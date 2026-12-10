@@ -86,9 +86,9 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
   return (
     <div className="max-w-full mx-auto space-y-16 pt-4 pb-12 lg:pt-8 animate-fade-in">
       <section>
-        <div className="hero-surface relative w-full overflow-hidden rounded-md p-7 sm:p-12 flex flex-col justify-between">
+        <div className="hero-surface relative w-full overflow-hidden rounded-md px-7 pb-7 pt-6 sm:px-12 sm:pb-12 sm:pt-10 flex flex-col justify-between">
           <div className="relative z-10 space-y-6">
-            <div className="space-y-3 pt-1">
+            <div className="space-y-3">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.08] text-balance">
                 {tagline}
               </h1>
