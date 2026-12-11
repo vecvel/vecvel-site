@@ -18,6 +18,9 @@ import type { AppSubpage } from "./app-legal-links";
 
 export type ItemParams = Promise<{ slug: string }>;
 
+// Bump when the share card layout changes, so cached cards are replaced.
+const OG_CARD_DESIGN = 2;
+
 const SUBPAGE_TITLES: Record<AppSubpage, string> = {
   privacy: "Privacy Policy",
   terms: "Terms of Service",
@@ -51,10 +54,11 @@ export async function itemMetadata(
   if (!item) return { title: `Not found - ${brand}` };
 
   const canonical = `${itemPath(item)}${sub ? `/${sub}` : ""}`;
-  // Versioned by the last edit, so previews refresh after a change in the admin.
+  // Versioned by the card design and the last edit, so previews refresh after
+  // a change in the admin or to the card itself.
   const version = item.updatedAt ? Date.parse(item.updatedAt) : 0;
   const image = {
-    url: `/og/${item.slug}?v=${version}`,
+    url: `/og/${item.slug}?v=${OG_CARD_DESIGN}-${version}`,
     width: 1200,
     height: 630,
     alt: `${item.title} on ${brand}`,

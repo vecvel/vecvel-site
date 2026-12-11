@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
 
   devIndicators: false, // reduces noise
   outputFileTracingRoot: __dirname,
+  // The share card route reads Montserrat from disk; ship the files with it.
+  outputFileTracingIncludes: {
+    "/og/[slug]": ["./src/assets/fonts/*.woff"],
+  },
 
   // Fix: Next.js 15+ sets Content-Disposition: attachment on /_next/image,
   // causing images to download when opened in a new tab.
