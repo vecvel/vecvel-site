@@ -1,6 +1,7 @@
 // "Vecvel for everyone" illustration: a laptop full of apps, a phone showing
 // the Vecvel mountain and a game controller tile, airbrushed and grainy like
-// the hero art. Drawn straight onto the panel (no card), with its colours
+// the hero art. A background element of its panel: the laptop and controller
+// are faint so the drawing fades out towards its edges, and its colours come
 // from .art-tone so it follows the light and dark themes.
 
 const APP_SLOTS = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -8,7 +9,7 @@ const APP_SLOTS = [0, 1, 2, 3, 4, 5, 6, 7];
 export function EveryoneArt({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 560 360"
+      viewBox="20 30 520 310"
       className={className}
       aria-hidden="true"
       focusable="false"
@@ -40,7 +41,7 @@ export function EveryoneArt({ className }: { className?: string }) {
           />
         </radialGradient>
         <filter id="ev-soft" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="14" />
+          <feGaussianBlur stdDeviation="18" />
         </filter>
         <filter id="ev-softer" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" />
@@ -85,14 +86,14 @@ export function EveryoneArt({ className }: { className?: string }) {
         </g>
 
         {/* Laptop */}
-        <g transform="translate(118 62)">
+        <g transform="translate(118 62)" opacity=".6">
           <rect
             x="10"
             y="30"
             width="300"
             height="200"
             rx="20"
-            opacity=".35"
+            opacity=".1"
             filter="url(#ev-soft)"
             style={{ fill: "var(--art-shadow)" }}
           />
@@ -142,14 +143,14 @@ export function EveryoneArt({ className }: { className?: string }) {
         </g>
 
         {/* Game controller tile */}
-        <g transform="translate(64 196) rotate(-12)">
+        <g transform="translate(64 196) rotate(-12)" opacity=".45">
           <rect
             x="6"
             y="16"
             width="110"
             height="78"
             rx="24"
-            opacity=".4"
+            opacity=".12"
             filter="url(#ev-soft)"
             style={{ fill: "var(--art-shadow)" }}
           />
@@ -171,7 +172,7 @@ export function EveryoneArt({ className }: { className?: string }) {
         </g>
 
         {/* Phone with the Vecvel mountain */}
-        <g transform="translate(372 112) rotate(8)">
+        <g transform="translate(372 112) rotate(8)" opacity=".92">
           <rect
             x="6"
             y="18"
@@ -179,7 +180,7 @@ export function EveryoneArt({ className }: { className?: string }) {
             height="180"
             rx="26"
             fill="#000"
-            opacity=".45"
+            opacity=".14"
             filter="url(#ev-soft)"
           />
           <rect width="104" height="180" rx="26" fill="#f3f4f6" />

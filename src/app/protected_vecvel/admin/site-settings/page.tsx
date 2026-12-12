@@ -72,20 +72,6 @@ const SETTING_FIELDS: SettingField[] = [
     type: "textarea",
     category: "home",
   },
-  {
-    key: "home_features_list",
-    label: "Features Checklist (semicolon ; separated)",
-    type: "textarea",
-    category: "home",
-  },
-  { key: "home_promo_tag", label: "Promo Card Tag", category: "home" },
-  { key: "home_promo_title", label: "Promo Card Title", category: "home" },
-  {
-    key: "home_promo_description",
-    label: "Promo Card Description",
-    type: "textarea",
-    category: "home",
-  },
 
   // Contact Page Texts
   {

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Gamepad2, LayoutGrid } from "lucide-react";
+import { ArrowRight, Gamepad2, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AppGrid } from "@/components/apps/app-card";
@@ -38,23 +38,6 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
   const trustDescription =
     siteSettings.home_trust_description ||
     `At ${appName}, we are committed to making clean, useful apps and games that anyone can use easily, anywhere. Whether you're on Web, Android, iOS, or Desktop, we've got you covered.`;
-
-  const featuresList = siteSettings.home_features_list
-    ? siteSettings.home_features_list
-        .split(";")
-        .map((s) => s.trim())
-        .filter(Boolean)
-    : [
-        "Intuitive & easy to use.",
-        "Privacy-focused approach.",
-        "Optimized & lightweight applications.",
-      ];
-
-  const promoTag = siteSettings.home_promo_tag || "Available Now";
-  const promoTitle = siteSettings.home_promo_title || `${appName} for Everyone`;
-  const promoDescription =
-    siteSettings.home_promo_description ||
-    "Explore our collection of apps and games today.";
 
   const platformDefaults: Record<PlatformKey, string> = {
     android: "Native Android apps and games built for speed.",
@@ -202,8 +185,9 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
         </section>
       )}
 
-      <section className="tone-card tone-surface rounded-md p-8 lg:p-12">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <section className="tone-card tone-surface flex items-center rounded-md p-8 lg:min-h-[22rem] lg:p-12">
+        <EveryoneArt className="art-tone pointer-events-none absolute inset-y-0 -right-4 hidden h-full w-[64%] lg:block" />
+        <div className="relative lg:max-w-[48%]">
           <div className="space-y-6 text-left">
             <h2 className="text-3xl font-extrabold font-display leading-tight">
               {trustHeading} <br />
@@ -212,24 +196,6 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             <p className="tone-sub text-lg font-medium leading-relaxed">
               {trustDescription}
             </p>
-            <ul className="space-y-4">
-              {featuresList.map((text, i) => (
-                <li key={i} className="flex items-start gap-3 font-semibold">
-                  <div className="accent-chip mt-0.5 flex h-5 w-5 items-center justify-center rounded-xs">
-                    <Check className="w-3 h-3" />
-                  </div>
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="art-tone text-center">
-            <EveryoneArt className="mx-auto h-auto w-full max-w-lg" />
-            <div className="mt-2 space-y-2">
-              <p className="tone-sub text-xs font-medium">{promoTag}</p>
-              <h3 className="text-xl font-bold">{promoTitle}</h3>
-              <p className="tone-sub text-sm">{promoDescription}</p>
-            </div>
           </div>
         </div>
       </section>

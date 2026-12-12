@@ -95,7 +95,7 @@ export function HeroArt({ className }: { className?: string }) {
           <stop offset="1" stopColor="#e9ecf0" stopOpacity="0" />
         </radialGradient>
         <filter id="hero-soft" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="14" />
+          <feGaussianBlur stdDeviation="18" />
         </filter>
         <filter id="hero-softer" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="5" />
@@ -162,7 +162,7 @@ export function HeroArt({ className }: { className?: string }) {
                 height={150}
                 rx={24}
                 fill="#000"
-                opacity=".35"
+                opacity=".14"
                 filter="url(#hero-soft)"
               />
               <rect width={96} height={150} rx={24} fill="url(#hero-tile)" />
@@ -198,7 +198,7 @@ export function HeroArt({ className }: { className?: string }) {
             height={196}
             rx={30}
             fill="#000"
-            opacity=".55"
+            opacity=".22"
             filter="url(#hero-soft)"
           />
           <rect width={128} height={196} rx={30} fill="#f3f4f6" />

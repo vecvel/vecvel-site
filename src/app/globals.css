@@ -514,32 +514,33 @@ input[type="time"]::-webkit-datetime-edit-text {
   background-blend-mode: overlay, normal, normal;
 }
 
-/* Menus and popovers: the frame's frost, lifted off the page with a soft
-   shadow instead of a border. Everything is in the background, not in
-   pseudo-elements, so scrolling menus still scroll. */
+/* Menus and popovers: liquid glass. The frame's colour, see-through and
+   blurring the page behind, with a bright inner edge and a faint shadow.
+   Everything is in the background, not in pseudo-elements, so scrolling
+   menus still scroll. */
 .menu-surface {
   border: 0;
   color: var(--foreground);
-  background-color: var(--frame-top);
+  background-color: color-mix(in srgb, var(--frame-top) 72%, transparent);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(160deg, var(--frame-sheen) 0%, transparent 55%),
-    linear-gradient(135deg, var(--frame-top), var(--frame-bottom));
-  background-blend-mode: overlay, normal, normal;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--frame-sheen), transparent 60%);
+  background-blend-mode: overlay, normal;
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 70%),
-    0 0 0 0.5px rgb(20 22 26 / 4%),
-    0 2px 4px rgb(20 22 26 / 3%),
-    0 8px 16px rgb(20 22 26 / 4%),
-    0 18px 40px rgb(20 22 26 / 7%);
+    inset 0 1px 0 rgb(255 255 255 / 80%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 50%),
+    0 0 0 0.5px rgb(20 22 26 / 6%),
+    0 10px 30px rgb(20 22 26 / 8%);
 }
 
 .dark .menu-surface {
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 7%),
-    0 2px 4px rgb(0 0 0 / 16%),
-    0 8px 18px rgb(0 0 0 / 18%),
-    0 18px 44px rgb(0 0 0 / 24%);
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 6%),
+    0 0 0 0.5px rgb(0 0 0 / 40%),
+    0 12px 32px rgb(0 0 0 / 30%);
 }
 
 /* Plain cards: the same frost in a very pale graphite, with the theme's text
@@ -606,25 +607,29 @@ input[type="time"]::-webkit-datetime-edit-text {
   color: #f2f3f5;
 }
 
-/* Selected row or segment: a raised pill on the frame, like iOS sidebars. */
+/* Selected row or segment: liquid glass. A translucent fill with a bright
+   inner edge and a soft sheen from the top, blurring what is behind it, and
+   only a hairline of shadow. */
 .ios-pill {
-  background: rgb(255 255 255 / 82%);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 78%), rgb(255 255 255 / 52%));
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
   box-shadow:
-    inset 0 0.5px 0 rgb(255 255 255 / 95%),
-    0 0 0 0.5px rgb(20 22 26 / 3%),
-    0 1px 2px rgb(20 22 26 / 2.5%),
-    0 3px 6px rgb(20 22 26 / 2.5%),
-    0 6px 14px rgb(20 22 26 / 3%),
-    0 12px 28px rgb(20 22 26 / 3%);
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 70%),
+    inset 0 -1px 1px rgb(20 22 26 / 3%),
+    0 0 0 0.5px rgb(20 22 26 / 5%),
+    0 1px 3px rgb(20 22 26 / 4%);
 }
 
 .dark .ios-pill {
-  background: rgb(255 255 255 / 9%);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 6%));
   box-shadow:
-    inset 0 0.5px 0 rgb(255 255 255 / 10%),
-    0 1px 2px rgb(0 0 0 / 12%),
-    0 4px 10px rgb(0 0 0 / 12%),
-    0 10px 24px rgb(0 0 0 / 10%);
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 8%),
+    0 1px 2px rgb(0 0 0 / 20%);
 }
 
 /* Colours for illustrations drawn straight onto light panels: frosted white
