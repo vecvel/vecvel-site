@@ -445,3 +445,16 @@ input[type="time"]::-webkit-datetime-edit-text {
     appearance: none;
   }
 }
+
+/* Top safe area (status bar) only applies when installed as an app. In-app
+   browsers such as X report the status bar height even though the page
+   already starts below their own bar, which left a gap above the header. */
+:root {
+  --safe-top: 0px;
+}
+
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root {
+    --safe-top: env(safe-area-inset-top);
+  }
+}

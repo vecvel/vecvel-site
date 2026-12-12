@@ -201,7 +201,7 @@ export function AppSidebar({ counts }: { counts: CatalogCounts }) {
   const groups = buildGroups(counts);
   return (
     <Sidebar collapsible="offcanvas" className="h-full">
-      <SidebarHeader className="h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] border-b flex flex-row items-center px-4">
+      <SidebarHeader className="h-[calc(3.5rem+var(--safe-top))] pt-(--safe-top) border-b flex flex-row items-center px-4">
         <TextLogo />
       </SidebarHeader>
       <SidebarContent className="scrollbar-hide h-full">

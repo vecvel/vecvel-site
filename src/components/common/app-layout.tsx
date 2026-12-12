@@ -50,7 +50,7 @@ export function AppLayout({
       <div className="animate-in fade-in duration-700 min-h-dvh h-full flex w-full">
         <AppSidebar counts={counts} />
         <div className="flex flex-col min-w-0 min-h-0 w-full ">
-          <header className="h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] z-50 sticky top-0 flex w-full items-center gap-4 justify-between border-b px-4 bg-card/80 backdrop-blur-md">
+          <header className="h-[calc(3.5rem+var(--safe-top))] pt-(--safe-top) z-50 sticky top-0 flex w-full items-center gap-4 justify-between border-b px-4 bg-card/80 backdrop-blur-md">
             <div className="md:hidden flex items-center gap-2 ">
               <TextLogo />
             </div>
