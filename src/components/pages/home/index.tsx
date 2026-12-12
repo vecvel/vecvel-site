@@ -112,7 +112,10 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
       </section>
 
       {sortedFeaturedApps.length > 0 && (
-        <section id="featured" className="space-y-4 scroll-mt-24">
+        <section
+          id="featured"
+          className="space-y-4 scroll-mt-[calc(3.5rem+var(--safe-top)+1rem)] md:scroll-mt-6"
+        >
           <SectionHeader
             title="Featured apps and games"
             action={
@@ -130,7 +133,10 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
       )}
 
       {livePlatforms.length > 0 && (
-        <section id="products" className="space-y-4 scroll-mt-24">
+        <section
+          id="products"
+          className="space-y-4 scroll-mt-[calc(3.5rem+var(--safe-top)+1rem)] md:scroll-mt-6"
+        >
           <SectionHeader title="Our platforms" />
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {livePlatforms.map(({ key, label, icon: Icon }) => (
