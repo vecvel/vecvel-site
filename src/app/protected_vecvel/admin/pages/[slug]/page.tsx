@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
 import {
-  HiOutlineArrowLeft,
   HiOutlineCheck,
+  HiOutlineChevronLeft,
   HiOutlineCodeBracket,
   HiOutlineEye,
   HiOutlineGlobeAlt,
@@ -241,7 +241,7 @@ export default function PageEditorPage({
   }
 
   return (
-    <div className="p-4 sm:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link
@@ -249,7 +249,7 @@ export default function PageEditorPage({
             className="p-2 rounded-sm bg-surface-field text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             title="Back to Pages"
           >
-            <HiOutlineArrowLeft className="h-5 w-5" />
+            <HiOutlineChevronLeft className="h-5 w-5" />
           </Link>
           <div>
             <h1 className="text-2xl font-bold tracking-tight">

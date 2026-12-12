@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  HiOutlineArrowLeft,
   HiOutlineCheck,
+  HiOutlineChevronLeft,
   HiOutlineDocumentText,
   HiOutlineEnvelope,
   HiOutlineInformationCircle,
@@ -197,7 +197,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             href={`${ADMIN_BASE_PATH}/apps`}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground mb-2 transition-colors"
           >
-            <HiOutlineArrowLeft className="h-4 w-4" />
+            <HiOutlineChevronLeft className="h-4 w-4" />
             <span>Back to Apps & Games Catalog</span>
           </Link>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">

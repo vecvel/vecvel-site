@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import {
-  HiOutlineArrowLeft,
+  HiOutlineChevronLeft,
   HiOutlineExclamationCircle,
 } from "react-icons/hi2";
 import { AppForm, type AppFormData } from "@/components/admin/app-form";
@@ -64,7 +64,7 @@ export default function EditAppPage({
 
   if (isLoading) {
     return (
-      <div className="p-6 md:p-8 max-w-7xl mx-auto flex flex-col items-center justify-center min-h-[400px]">
+      <div className="p-6 flex flex-col items-center justify-center min-h-[400px]">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         <p className="mt-4 text-sm text-muted-foreground">
           Loading app/game configuration...
@@ -75,7 +75,7 @@ export default function EditAppPage({
 
   if (error || !app) {
     return (
-      <div className="p-6 md:p-8 max-w-7xl mx-auto">
+      <div className="p-6">
         <div className="rounded border border-destructive/20 bg-destructive/10 p-6 text-center space-y-3">
           <HiOutlineExclamationCircle className="h-8 w-8 text-destructive mx-auto" />
           <h2 className="text-base font-bold text-destructive">
@@ -89,7 +89,7 @@ export default function EditAppPage({
               href={`${ADMIN_BASE_PATH}/apps`}
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
             >
-              <HiOutlineArrowLeft className="h-4 w-4" />
+              <HiOutlineChevronLeft className="h-4 w-4" />
               <span>Back to Catalog</span>
             </Link>
           </div>
@@ -99,7 +99,7 @@ export default function EditAppPage({
   }
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto">
+    <div className="p-6">
       <AppForm mode="edit" appId={id} initialData={app} />
     </div>
   );

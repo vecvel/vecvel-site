@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Gamepad2, LayoutGrid } from "lucide-react";
+import { ChevronRight, Gamepad2, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AppGrid } from "@/components/apps/app-card";
@@ -98,7 +98,13 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
                 size="sm"
                 className="tone-sub rounded-sm text-xs h-9 hover:bg-transparent hover:text-inherit"
               >
-                <Link href="/about">About Vecvel</Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-0.5"
+                >
+                  About Vecvel
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -115,7 +121,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
                 className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-primary"
               >
                 Explore all
-                <ArrowRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4" />
               </Link>
             }
           />
