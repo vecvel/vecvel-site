@@ -30,21 +30,19 @@ export function AppLayout({
   if (!isMounted) {
     return (
       <div className="frame-surface fixed inset-0 z-100 flex flex-col items-center justify-center animate-in fade-in duration-500">
-        <div className="ios-pill mb-6 rounded-2xl p-5 animate-pulse">
-          <Image
-            src="/logo-transparent.png"
-            alt={`${APP_NAME} Logo`}
-            width={64}
-            height={64}
-            priority
-            fetchPriority="high"
-            loading="eager"
-            className="dark:invert"
-          />
-        </div>
-        <div className="scale-125">
-          <TextLogo />
-        </div>
+        <Image
+          src="/logo-transparent.png"
+          alt=""
+          width={72}
+          height={72}
+          priority
+          fetchPriority="high"
+          loading="eager"
+          className="mb-4 animate-pulse brightness-0 dark:invert"
+        />
+        <p className="font-display text-4xl font-extrabold tracking-tight text-foreground">
+          {APP_NAME}
+        </p>
         <div className="mt-8 h-1 w-28 overflow-hidden rounded-full bg-sidebar-accent">
           <div className="loading-bar h-full w-1/3 rounded-full bg-foreground" />
         </div>
