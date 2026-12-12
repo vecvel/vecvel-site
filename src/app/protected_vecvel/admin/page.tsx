@@ -272,7 +272,7 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-2">
             <h2 className="font-bold text-base">Recent Inquiries</h2>
             {!isLoading && (data?.stats.unreadMessages || 0) > 0 && (
-              <span className="text-[11px] px-2 py-0.5 rounded bg-destructive/10 text-destructive font-semibold">
+              <span className="glass-chip chip-red text-[11px] px-2 py-0.5 rounded-full font-semibold">
                 {data?.stats.unreadMessages} new
               </span>
             )}

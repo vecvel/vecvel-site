@@ -439,7 +439,7 @@ export default function AppsAdminPage() {
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex rounded border border-border bg-muted/40 p-1 text-xs">
+          <div className="glass-track inline-flex rounded-lg p-1 text-xs">
             {["all", ...PLATFORM_KEYS].map((p) => (
               <button
                 key={p}
@@ -448,9 +448,9 @@ export default function AppsAdminPage() {
                   setPlatformFilter(p);
                   setCurrentPage(1);
                 }}
-                className={`px-3 py-1.5 rounded font-semibold transition-colors ${
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                   platformFilter === p
-                    ? "bg-card text-foreground shadow-xs"
+                    ? "ios-pill text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -459,7 +459,7 @@ export default function AppsAdminPage() {
             ))}
           </div>
 
-          <div className="inline-flex rounded border border-border bg-muted/40 p-1 text-xs">
+          <div className="glass-track inline-flex rounded-lg p-1 text-xs">
             {["all", "app", "game"].map((c) => (
               <button
                 key={c}
@@ -468,9 +468,9 @@ export default function AppsAdminPage() {
                   setCategoryFilter(c);
                   setCurrentPage(1);
                 }}
-                className={`px-3 py-1.5 rounded font-semibold capitalize transition-colors ${
+                className={`px-3 py-1.5 rounded-md font-semibold capitalize transition-colors ${
                   categoryFilter === c
-                    ? "bg-card text-foreground shadow-xs"
+                    ? "ios-pill text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -479,7 +479,7 @@ export default function AppsAdminPage() {
             ))}
           </div>
 
-          <div className="inline-flex rounded border border-border bg-muted/40 p-1 text-xs">
+          <div className="glass-track inline-flex rounded-lg p-1 text-xs">
             {[
               { id: "all", label: "All Items" },
               { id: "featured", label: "Featured Only" },
@@ -491,9 +491,9 @@ export default function AppsAdminPage() {
                   setFeaturedFilter(f.id);
                   setCurrentPage(1);
                 }}
-                className={`px-3 py-1.5 rounded font-semibold transition-colors ${
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                   featuredFilter === f.id
-                    ? "bg-card text-foreground shadow-xs"
+                    ? "ios-pill text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -630,7 +630,7 @@ export default function AppsAdminPage() {
                                   ? "Live"
                                   : "Coming soon"
                               }
-                              className="text-xs font-semibold px-2 py-0.5 rounded-xs bg-secondary text-secondary-foreground"
+                              className="glass-chip rounded-full px-2 py-0.5 text-xs font-semibold"
                             >
                               {PLATFORMS[p].label}
                               {!app.availability?.[p]?.url && (
@@ -650,7 +650,7 @@ export default function AppsAdminPage() {
                       </td>
                       <td className="py-3.5 px-4">
                         {editingVersionAppId === app.id ? (
-                          <div className="inline-flex items-center gap-1.5 p-1 rounded bg-muted/50 border border-border">
+                          <div className="glass-track inline-flex items-center gap-1.5 p-1 rounded-lg">
                             <input
                               type="text"
                               // biome-ignore lint/a11y/noAutofocus: the inline version editor opens on click and should take focus
@@ -677,10 +677,10 @@ export default function AppsAdminPage() {
                               }
                               disabled={isSavingVersion}
                               className={cn(
-                                "px-2 py-1 text-[11px] font-semibold rounded border transition-colors cursor-pointer outline-none focus:outline-none",
+                                "glass-chip px-2 py-1 text-[11px] font-semibold rounded-full cursor-pointer outline-none focus:outline-none",
                                 editingVersionMode === "beta"
-                                  ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/30"
-                                  : "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/30 hover:bg-green-500/20",
+                                  ? "chip-amber"
+                                  : "chip-green",
                               )}
                               title="Click to toggle Beta / Public"
                             >
@@ -724,10 +724,10 @@ export default function AppsAdminPage() {
                               type="button"
                               onClick={() => quickToggleVersionMode(app)}
                               className={cn(
-                                "text-[10px] px-1.5 py-0.5 rounded font-semibold transition-colors cursor-pointer border outline-none focus:outline-none",
+                                "glass-chip text-[10px] px-2 py-0.5 rounded-full font-semibold cursor-pointer outline-none focus:outline-none",
                                 app.versionMode === "beta"
-                                  ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/30"
-                                  : "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/30 hover:bg-green-500/20",
+                                  ? "chip-amber"
+                                  : "chip-green",
                               )}
                               title="Click to toggle Public / Beta mode"
                             >
@@ -742,10 +742,8 @@ export default function AppsAdminPage() {
                           onClick={() => toggleFeatured(app)}
                           disabled={togglingId === app.id}
                           className={cn(
-                            "inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold transition-all border shadow-xs outline-none focus:outline-none cursor-pointer",
-                            app.isFeatured
-                              ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/20"
-                              : "bg-muted/40 text-muted-foreground border-border hover:border-foreground/30 hover:text-foreground",
+                            "glass-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold outline-none focus:outline-none cursor-pointer",
+                            app.isFeatured && "chip-amber",
                           )}
                           title="Click to toggle featured placement on homepage"
                         >
@@ -766,10 +764,8 @@ export default function AppsAdminPage() {
                           onClick={() => toggleActive(app)}
                           disabled={togglingId === app.id}
                           className={cn(
-                            "inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold transition-all border shadow-xs outline-none focus:outline-none cursor-pointer",
-                            app.isActive
-                              ? "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/25 hover:bg-green-500/20"
-                              : "bg-destructive/10 text-destructive border-destructive/25 hover:bg-destructive/20",
+                            "glass-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold outline-none focus:outline-none cursor-pointer",
+                            app.isActive ? "chip-green" : "chip-red",
                           )}
                           title="Click to toggle active status"
                         >

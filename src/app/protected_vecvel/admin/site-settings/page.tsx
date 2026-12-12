@@ -422,12 +422,12 @@ export default function SiteSettingsAdminPage() {
               </button>
 
               {driveStatus.isDriveConnected ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-semibold border border-green-500/20 shadow-2xs">
+                <span className="glass-chip chip-green inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold">
                   <HiOutlineCheckCircle className="h-3.5 w-3.5 text-green-500" />
                   <span>Drive Connected</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-semibold border border-amber-500/20 shadow-2xs">
+                <span className="glass-chip chip-amber inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold">
                   <HiOutlineExclamationTriangle className="h-3.5 w-3.5 text-amber-500" />
                   <span>Local Storage Fallback</span>
                 </span>

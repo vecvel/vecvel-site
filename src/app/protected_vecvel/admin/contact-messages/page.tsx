@@ -184,7 +184,7 @@ export default function ContactMessagesAdminPage() {
           />
         </div>
 
-        <div className="inline-flex rounded border border-border bg-muted/40 p-1 text-xs">
+        <div className="glass-track inline-flex rounded-lg p-1 text-xs">
           {(["all", "unread", "read"] as const).map((s) => (
             <button
               key={s}
@@ -193,9 +193,9 @@ export default function ContactMessagesAdminPage() {
                 setStatusFilter(s);
                 setCurrentPage(1);
               }}
-              className={`px-3 py-1.5 rounded font-medium capitalize transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-medium capitalize transition-colors ${
                 statusFilter === s
-                  ? "bg-card text-foreground shadow-xs"
+                  ? "ios-pill text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -275,7 +275,7 @@ export default function ContactMessagesAdminPage() {
                   >
                     <td className="py-3.5 px-4">
                       {msg.status === "unread" ? (
-                        <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded font-semibold bg-destructive/10 text-destructive">
+                        <span className="glass-chip chip-red inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-semibold">
                           <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
                           <span>Unread</span>
                         </span>
