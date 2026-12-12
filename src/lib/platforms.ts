@@ -27,8 +27,10 @@ export interface PlatformInfo {
   storeLabel: string;
   /** Button text when the app is live. */
   actionLabel: string;
-  /** Shorter button text for narrow screens. */
-  shortLabel: string;
+  /** Store badge: small first line and large second line, e.g. "Get it on" / "Google Play". */
+  badge: { caption: string; title: string };
+  /** Store badge when the link is a beta, e.g. "Join the beta on" / "TestFlight". */
+  betaBadge: { caption: string; title: string };
   /** Brand colour behind the platform's card tone (lib/tone.ts); null for neutral. */
   tone: string | null;
 }
@@ -40,7 +42,8 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     icon: FaAndroid,
     storeLabel: "Google Play",
     actionLabel: "Get on Google Play",
-    shortLabel: "Google Play",
+    badge: { caption: "Get it on", title: "Google Play" },
+    betaBadge: { caption: "Join the beta on", title: "Google Play" },
     tone: "#3ddc84",
   },
   ios: {
@@ -49,7 +52,8 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     icon: FaApple,
     storeLabel: "App Store",
     actionLabel: "Get on App Store",
-    shortLabel: "App Store",
+    badge: { caption: "Download on the", title: "App Store" },
+    betaBadge: { caption: "Join the beta on", title: "TestFlight" },
     tone: "#5856d6",
   },
   macos: {
@@ -58,7 +62,8 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     icon: MdLaptopMac,
     storeLabel: "Download",
     actionLabel: "Download for Mac",
-    shortLabel: "Download",
+    badge: { caption: "Download for", title: "macOS" },
+    betaBadge: { caption: "Join the beta for", title: "macOS" },
     tone: null,
   },
   windows: {
@@ -67,7 +72,8 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     icon: FaWindows,
     storeLabel: "Download",
     actionLabel: "Download for Windows",
-    shortLabel: "Download",
+    badge: { caption: "Download for", title: "Windows" },
+    betaBadge: { caption: "Join the beta for", title: "Windows" },
     tone: "#0078d4",
   },
   linux: {
@@ -76,7 +82,8 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     icon: FaLinux,
     storeLabel: "Download",
     actionLabel: "Download for Linux",
-    shortLabel: "Download",
+    badge: { caption: "Download for", title: "Linux" },
+    betaBadge: { caption: "Join the beta for", title: "Linux" },
     tone: "#fcc624",
   },
   web: {
@@ -85,7 +92,8 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     icon: FaGlobe,
     storeLabel: "Browser",
     actionLabel: "Open in browser",
-    shortLabel: "Open",
+    badge: { caption: "Open in your", title: "Browser" },
+    betaBadge: { caption: "Try the beta in your", title: "Browser" },
     tone: "#14b8a6",
   },
 };

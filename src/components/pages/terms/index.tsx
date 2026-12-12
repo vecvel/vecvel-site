@@ -33,7 +33,7 @@ export default function TermsPage({
     `## 1. Agreement to Terms\nBy accessing our applications and website at **https://vecvel.com**, you agree to be bound by these terms.\n\n## 2. Use License\nPermission is granted to use our software for personal, non-commercial utility.\n\n## 3. Contact\nFor questions, contact support@vecvel.com.`;
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in space-y-8 pb-12">
+    <div className="animate-fade-in space-y-8 pb-12">
       <PageHeader title={title} description={`Last updated ${lastUpdated}`} />
 
       <Card>

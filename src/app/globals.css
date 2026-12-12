@@ -586,3 +586,9 @@ input[type="time"]::-webkit-datetime-edit-text {
     animation: none;
   }
 }
+
+/* Outlined element on a tone card, for links that are not available yet. */
+.tone-card .tone-outline {
+  color: var(--tone-sub);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tone-ink) 22%, transparent);
+}

@@ -1,7 +1,7 @@
 import { Tag } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { Item } from "@/types/apps";
-import { LinkTile, TileGrid } from "./link-tile";
+import { BadgeRow, StoreBadge } from "./store-badge";
 
 export function hasGithubLinks(app: Item) {
   return Boolean(app.github.sourceUrl || app.github.releasesUrl);
@@ -11,25 +11,23 @@ export function hasGithubLinks(app: Item) {
 export function GithubGrid({ app }: { app: Item }) {
   const { sourceUrl, releasesUrl } = app.github;
   return (
-    <TileGrid>
+    <BadgeRow>
       {sourceUrl ? (
-        <LinkTile
+        <StoreBadge
           icon={FaGithub}
-          label="Source code"
+          caption="View the source on"
+          title="GitHub"
           href={sourceUrl}
-          action="View on GitHub"
-          shortAction="View"
         />
       ) : null}
       {releasesUrl ? (
-        <LinkTile
+        <StoreBadge
           icon={Tag}
-          label="Releases"
+          caption="Download from"
+          title="GitHub Releases"
           href={releasesUrl}
-          action="Download release"
-          shortAction="Download"
         />
       ) : null}
-    </TileGrid>
+    </BadgeRow>
   );
 }

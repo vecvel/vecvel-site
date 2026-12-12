@@ -144,7 +144,7 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
   };
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in pb-12 space-y-12">
+    <div className="animate-fade-in space-y-8 pb-12">
       <PageHeader title={title} description={content} />
 
       {values.length > 0 && (

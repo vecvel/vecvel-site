@@ -85,7 +85,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
     platformDefaults[key];
 
   return (
-    <div className="max-w-full mx-auto space-y-16 pb-12 animate-fade-in">
+    <div className="space-y-16 pb-12 animate-fade-in">
       <section>
         <div className="tone-card hero-tone w-full rounded-md px-7 pb-7 pt-6 sm:px-12 sm:pb-12 sm:pt-10 flex flex-col justify-between">
           <div className="space-y-6">

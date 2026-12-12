@@ -33,7 +33,7 @@ export default function PrivacyPage({
     `## 1. Introduction\nAt **${APP_NAME}**, one of our main priorities is the privacy of our visitors. All of our applications operate on local-first processing, ensuring your data never leaves your device without explicit consent.\n\n## 2. Contact\nFor questions regarding this policy, contact our team at support@vecvel.com.`;
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in space-y-8 pb-12">
+    <div className="animate-fade-in space-y-8 pb-12">
       <PageHeader title={title} description={`Last updated ${lastUpdated}`} />
 
       <Card>
