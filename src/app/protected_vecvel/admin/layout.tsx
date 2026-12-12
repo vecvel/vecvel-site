@@ -459,7 +459,7 @@ export default function AdminLayout({
   return (
     // Same shell as the public site: a frosted graphite frame around a rounded
     // canvas that scrolls on its own from md up.
-    <div className="frame-surface min-h-dvh text-foreground md:h-dvh md:overflow-hidden md:py-2 md:pr-2 md:pl-72">
+    <div className="frame-surface min-h-dvh text-foreground md:h-dvh md:overflow-hidden md:pt-2 md:pl-72">
       <div className="hidden md:block">
         <Sidebar
           pathname={pathname}
@@ -476,7 +476,7 @@ export default function AdminLayout({
 
       <main
         ref={mainRef}
-        className="min-h-dvh bg-background md:h-full md:min-h-0 md:overflow-y-auto md:rounded-xl"
+        className="min-h-dvh bg-background md:h-full md:min-h-0 md:overflow-y-auto md:rounded-tl-xl"
       >
         {children}
       </main>

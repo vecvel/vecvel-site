@@ -68,7 +68,7 @@ export function AppLayout({
           </header>
           <main
             ref={mainRef}
-            className="flex-1 rounded-t-xl bg-background p-6 md:mr-2 md:mb-2 md:overflow-y-auto md:rounded-xl"
+            className="flex-1 rounded-t-xl bg-background p-6 md:overflow-y-auto md:rounded-none md:rounded-tl-xl"
           >
             {children}
           </main>

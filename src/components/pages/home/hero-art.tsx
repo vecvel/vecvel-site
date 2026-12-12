@@ -141,7 +141,7 @@ export function HeroArt({
         >
           <feTurbulence
             type="fractalNoise"
-            baseFrequency=".85"
+            baseFrequency="2.4"
             numOctaves="3"
             stitchTiles="stitch"
             result="noise"
