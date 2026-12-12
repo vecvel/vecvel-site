@@ -7,103 +7,107 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Copper theme. Warm neutrals for the canvas, text and borders; the frame
+   (sidebar and header) is a pale frosted copper and the hero a deeper one.
+   Every text pair here is at least 4.5:1 on the backgrounds it sits on. */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #fdfbf9;
+  --foreground: #2a1d14;
+  --card: #fffdfb;
+  --card-foreground: #2a1d14;
+  --popover: #fffdfb;
+  --popover-foreground: #2a1d14;
+  --primary: #3a2618;
+  --primary-foreground: #fdfbf9;
+  --secondary: #f3ebe4;
+  --secondary-foreground: #3a2618;
+  --muted: #f3ebe4;
+  --muted-foreground: #6e5646;
+  --accent: #f3ebe4;
+  --accent-foreground: #3a2618;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #e9ded5;
+  --input: #e9ded5;
+  --ring: #b49a87;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #f1e9e3;
+  --sidebar-foreground: #37261b;
+  --sidebar-primary: #3a2618;
+  --sidebar-primary-foreground: #fdfbf9;
+  --sidebar-accent: #e6d6cc;
+  --sidebar-accent-foreground: #37261b;
+  --sidebar-border: transparent;
+  --sidebar-ring: #b49a87;
 
   --success: hsl(150 60% 45%);
   --warning: hsl(38 92% 55%);
   --info: hsl(210 90% 55%);
 
-  /* Shade layers: page -> surface (cards, tiles) -> field (controls on a surface) */
-  --surface: oklch(0.97 0 0);
-  --surface-field: oklch(1 0 0);
+  /* Shade layers: canvas -> surface (cards, tiles) -> field (controls on a surface) */
+  --surface: #f3ebe5;
+  --surface-field: #fffdfb;
 
-  /* Home hero: graphite mesh, light from the top right */
-  --hero-base-from: oklch(0.985 0 0);
-  --hero-base-to: oklch(0.955 0 0);
-  --hero-light: oklch(0.88 0 0);
-  --hero-shade: oklch(0.925 0 0);
-  --hero-grain-opacity: 0.5;
+  /* Frame behind the content: sidebar, header and mobile menu */
+  --frame-top: #f5efea;
+  --frame-bottom: #ede3db;
+  --frame-sheen: rgb(255 255 255 / 55%);
+
+  /* Theme colour for the browser bar, kept equal to --frame-top */
+  --theme-color: #f5efea;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #0f0c0b;
+  --foreground: #f1e9e4;
+  --card: #1a1411;
+  --card-foreground: #f1e9e4;
+  --popover: #1a1411;
+  --popover-foreground: #f1e9e4;
+  --primary: #f1e9e4;
+  --primary-foreground: #2c2119;
+  --secondary: #261d18;
+  --secondary-foreground: #f1e9e4;
+  --muted: #261d18;
+  --muted-foreground: #b3a194;
+  --accent: #261d18;
+  --accent-foreground: #f1e9e4;
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: rgb(255 236 222 / 10%);
+  --input: rgb(255 236 222 / 14%);
+  --ring: #6d5a4e;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: #251c16;
+  --sidebar-foreground: #f1e9e4;
+  --sidebar-primary: #f1e9e4;
+  --sidebar-primary-foreground: #2c2119;
+  --sidebar-accent: #3f3127;
+  --sidebar-accent-foreground: #f1e9e4;
+  --sidebar-border: transparent;
+  --sidebar-ring: #6d5a4e;
 
   --success: hsl(150 60% 45%);
   --warning: hsl(38 92% 55%);
   --info: hsl(210 90% 55%);
 
-  --surface: oklch(0.205 0 0);
-  --surface-field: oklch(0.269 0 0);
+  --surface: #1d1612;
+  --surface-field: #2a211b;
 
-  --hero-base-from: oklch(0.22 0 0);
-  --hero-base-to: oklch(0.17 0 0);
-  --hero-light: oklch(0.34 0 0);
-  --hero-shade: oklch(0.26 0 0);
-  --hero-grain-opacity: 0.45;
+  --frame-top: #2c2119;
+  --frame-bottom: #1e1712;
+  --frame-sheen: rgb(255 255 255 / 5%);
+
+  --theme-color: #2c2119;
 }
 
 @theme {
@@ -294,26 +298,6 @@
 
 @layer utilities {
 
-  /* Noisy graphite gradient for the home hero. Grain is an SVG noise tile
-     blended over the gradient; colors come from the --hero-* tokens. */
-  .hero-surface {
-    background:
-      radial-gradient(120% 90% at 100% 0%, var(--hero-light) 0%, transparent 55%),
-      radial-gradient(90% 80% at 0% 100%, var(--hero-shade) 0%, transparent 60%),
-      linear-gradient(160deg, var(--hero-base-from), var(--hero-base-to));
-    isolation: isolate;
-  }
-
-  .hero-surface::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: var(--hero-grain-opacity);
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
   .img-bg {
     /* @apply bg-[linear-gradient(45deg,#d1d5db_25%,transparent_25%,transparent_75%,#d1d5db_75%),linear-gradient(45deg,#d1d5db_25%,#fff_25%,#fff_75%,#d1d5db_75%)] bg-size-[16px_16px] bg-position-[0_0,8px_8px] */
     width: 100%;
@@ -515,4 +499,70 @@ input[type="time"]::-webkit-datetime-edit-text {
 .tone-card .tone-chip {
   background: color-mix(in srgb, var(--tone-ink) 12%, transparent);
   color: var(--tone-ink);
+}
+
+/* Frame: the frosted copper behind the sidebar, the header and the mobile
+   menu. Fixed to the viewport so every piece of it lines up as one surface.
+   The grain is baked into its own noise tile, blended over the gradient. */
+.frame-surface {
+  background-color: var(--frame-bottom);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, var(--frame-sheen) 0%, transparent 45%),
+    linear-gradient(135deg, var(--frame-top), var(--frame-bottom));
+  background-attachment: fixed;
+  background-blend-mode: overlay, normal, normal;
+}
+
+/* Plain cards: the same frost in a very pale copper, with the theme's text
+   colours, so cards without their own colour match the rest. */
+.tone-surface {
+  --tone-top-l: #f8f3ee;
+  --tone-bottom-l: #f0e7e0;
+  --tone-ink-l: #2a1d14;
+  --tone-sub-l: #6e5646;
+  --tone-top-d: #231a15;
+  --tone-bottom-d: #1a1411;
+  --tone-ink-d: #f1e9e4;
+  --tone-sub-d: #b3a194;
+}
+
+/* Copper hero: the home hero and every page's title block. A deeper version
+   of the frame's copper, drawn by .tone-card. */
+.hero-tone {
+  --tone-top-l: #f4e9e1;
+  --tone-bottom-l: #e4c8b4;
+  --tone-ink-l: #553016;
+  --tone-sub-l: #7a4a29;
+  --tone-top-d: #423024;
+  --tone-bottom-d: #2b1f17;
+  --tone-ink-d: #edd2c0;
+  --tone-sub-d: #d1b39f;
+}
+
+/* Main button on a tone card: the card's ink with its pale tint as text. */
+.tone-card .tone-button {
+  background: var(--tone-ink);
+  color: var(--tone-top);
+}
+
+/* Copper accent for large text (headings, highlights), 3:1 or more on the
+   canvas and surfaces. */
+.text-copper {
+  color: #9a5a2e;
+}
+
+.dark .text-copper {
+  color: #e0a77f;
+}
+
+/* Copper icon tile, for icons on plain cards and the canvas. */
+.copper-chip {
+  background: color-mix(in srgb, #b4652f 14%, transparent);
+  color: #553016;
+}
+
+.dark .copper-chip {
+  background: color-mix(in srgb, #e0a77f 16%, transparent);
+  color: #edd2c0;
 }

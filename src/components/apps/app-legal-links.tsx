@@ -18,13 +18,13 @@ const LINKS: { id: AppSubpage; label: string; icon: typeof ShieldCheck }[] = [
 export function AppLegalLinks({
   item,
   active,
-  onSurface = false,
+  onTone = false,
   className,
 }: {
   item: { slug: string; category: AppCategory };
   active?: AppSubpage;
-  /** Use the field shade when placed on a surface card. */
-  onSurface?: boolean;
+  /** Inside a .tone-card: take the card's colours. */
+  onTone?: boolean;
   className?: string;
 }) {
   return (
@@ -41,12 +41,13 @@ export function AppLegalLinks({
             aria-current={isActive ? "page" : undefined}
             className={cn(
               "inline-flex h-8 items-center gap-1.5 rounded-sm px-3 text-xs font-medium",
-              isActive
-                ? "bg-primary text-primary-foreground"
-                : cn(
-                    onSurface ? "bg-surface-field" : "bg-surface",
-                    "text-muted-foreground",
-                  ),
+              onTone
+                ? isActive
+                  ? "tone-button"
+                  : "tone-chip"
+                : isActive
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface text-muted-foreground",
             )}
           >
             <Icon aria-hidden className="h-3.5 w-3.5" />

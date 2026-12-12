@@ -115,7 +115,7 @@ export default function AppSupportPage({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7">
-          <Card className="border-0 bg-surface rounded-md shadow-none">
+          <Card>
             <CardHeader className="p-6 sm:p-8 pb-4">
               <div className="flex items-start gap-3">
                 <div className={cn(iconTileClass, "mt-0.5 p-2.5")}>
@@ -304,7 +304,7 @@ export default function AppSupportPage({
         </div>
 
         <div className="lg:col-span-5 space-y-6">
-          <Card className="border-0 bg-surface rounded-md shadow-none p-6 space-y-4">
+          <Card className="p-6 space-y-4">
             <div className="flex items-center gap-3">
               <div className={cn(iconTileClass, "p-2")}>
                 <HiOutlineEnvelope className="w-5 h-5" />

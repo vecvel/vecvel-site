@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/apps/page-header";
 import { MarkdownRenderer } from "@/components/common/markdown-renderer";
 import { Card, CardContent } from "@/components/ui/card";
 import { APP_NAME } from "@/data/constants";
@@ -32,15 +33,8 @@ export default function PrivacyPage({
     `## 1. Introduction\nAt **${APP_NAME}**, one of our main priorities is the privacy of our visitors. All of our applications operate on local-first processing, ensuring your data never leaves your device without explicit consent.\n\n## 2. Contact\nFor questions regarding this policy, contact our team at support@vecvel.com.`;
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in pt-6 pb-12">
-      <div className="mb-8">
-        <h1 className="text-xl sm:text-4xl font-extrabold font-display">
-          {title}
-        </h1>
-        <p className="text-sm text-muted-foreground mt-2">
-          Last Updated: {lastUpdated}
-        </p>
-      </div>
+    <div className="max-w-5xl mx-auto animate-fade-in space-y-8 pb-12">
+      <PageHeader title={title} description={`Last updated ${lastUpdated}`} />
 
       <Card>
         <CardContent className="p-6 sm:p-10">

@@ -12,7 +12,6 @@ import type { CSSProperties } from "react";
 import { AppGrid } from "@/components/apps/app-card";
 import { SectionHeader } from "@/components/apps/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader } from "@/components/ui/card";
 import { APP_NAME, APP_SUB_TAGLINE, APP_TAGLINE } from "@/data/constants";
 import type { CatalogCounts } from "@/lib/dynamic-data";
 import { PLATFORM_LIST, PLATFORMS, type PlatformKey } from "@/lib/platforms";
@@ -88,13 +87,13 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
   return (
     <div className="max-w-full mx-auto space-y-16 pb-12 animate-fade-in">
       <section>
-        <div className="hero-surface relative w-full overflow-hidden rounded-md px-7 pb-7 pt-6 sm:px-12 sm:pb-12 sm:pt-10 flex flex-col justify-between">
-          <div className="relative z-10 space-y-6">
+        <div className="tone-card hero-tone w-full rounded-md px-7 pb-7 pt-6 sm:px-12 sm:pb-12 sm:pt-10 flex flex-col justify-between">
+          <div className="space-y-6">
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.08] text-balance">
                 {tagline}
               </h1>
-              <p className="text-muted-foreground text-base sm:text-lg lg:text-xl font-medium max-w-3xl leading-relaxed">
+              <p className="tone-sub text-base sm:text-lg lg:text-xl font-medium max-w-3xl leading-relaxed">
                 {subTagline}
               </p>
             </div>
@@ -109,7 +108,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
                     .getElementById("products")
                     ?.scrollIntoView({ behavior: "smooth", block: "start" })
                 }
-                className="rounded-sm font-semibold gap-2 shadow-xs text-sm sm:text-base px-5 py-2.5"
+                className="tone-button rounded-sm font-semibold gap-2 text-sm sm:text-base px-5 py-2.5 hover:opacity-90"
               >
                 <span>Explore Products</span>
                 <ArrowRight className="w-4 h-4" />
@@ -118,21 +117,21 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
                 asChild
                 variant="ghost"
                 size="sm"
-                className="rounded-sm text-xs text-muted-foreground hover:text-foreground h-9"
+                className="tone-sub rounded-sm text-xs h-9 hover:bg-transparent hover:text-inherit"
               >
                 <Link href="/about">About Vecvel →</Link>
               </Button>
             </div>
           </div>
 
-          <div className="relative z-10 pt-8 mt-10 border-t border-border/40 flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-8 mt-10 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="flex items-center gap-1.5">
                 {livePlatforms.map(({ key, label, icon: Icon }) => (
                   <Link
                     key={key}
                     href={platformHref(key)}
-                    className="p-1.5 text-muted-foreground"
+                    className="tone-sub p-1.5"
                     title={`${label} apps`}
                   >
                     <Icon className="w-5 h-5" />
@@ -205,20 +204,20 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
         </section>
       )}
 
-      <section className="rounded-md bg-surface p-8 lg:p-12">
+      <section className="tone-card tone-surface rounded-md p-8 lg:p-12">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-left">
             <h2 className="text-3xl font-extrabold font-display leading-tight">
               {trustHeading} <br />
-              <span className="text-primary">{trustHeadingHighlight}</span>
+              <span className="text-copper">{trustHeadingHighlight}</span>
             </h2>
-            <p className="text-muted-foreground text-lg font-medium leading-relaxed">
+            <p className="tone-sub text-lg font-medium leading-relaxed">
               {trustDescription}
             </p>
             <ul className="space-y-4">
               {featuresList.map((text, i) => (
                 <li key={i} className="flex items-start gap-3 font-semibold">
-                  <div className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-xs bg-surface-field text-foreground">
+                  <div className="copper-chip mt-0.5 flex h-5 w-5 items-center justify-center rounded-xs">
                     <Check className="w-3 h-3" />
                   </div>
                   {text}
@@ -227,22 +226,16 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             </ul>
           </div>
           <div className="relative">
-            <Card className="overflow-hidden bg-surface-field">
-              <CardHeader className="p-0">
-                <div className="p-8 pb-0">
-                  <Smartphone className="mx-auto h-12 w-12 text-foreground" />
-                </div>
-                <div className="p-6 text-center space-y-2">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {promoTag}
-                  </p>
-                  <h3 className="text-xl font-bold">{promoTitle}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {promoDescription}
-                  </p>
-                </div>
-              </CardHeader>
-            </Card>
+            <div className="tone-card hero-tone rounded-md">
+              <div className="p-8 pb-0">
+                <Smartphone className="mx-auto h-12 w-12" />
+              </div>
+              <div className="p-6 text-center space-y-2">
+                <p className="tone-sub text-xs font-medium">{promoTag}</p>
+                <h3 className="text-xl font-bold">{promoTitle}</h3>
+                <p className="tone-sub text-sm">{promoDescription}</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -20,7 +20,7 @@ export default function AppLegalPage({
   return (
     <div className="space-y-8 pb-12">
       <AppSubpageHeader app={app} page={type} brand={brand} />
-      <article className="rounded-md bg-surface p-5 sm:p-8">
+      <article className="tone-card tone-surface rounded-md p-5 sm:p-8">
         <MarkdownRenderer content={content} />
       </article>
     </div>

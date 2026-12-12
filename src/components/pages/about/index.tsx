@@ -11,9 +11,11 @@ import {
   Shield,
   Zap,
 } from "lucide-react";
+import type { CSSProperties } from "react";
+import { PageHeader } from "@/components/apps/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_NAME } from "@/data/constants";
-import { cn } from "@/lib/utils";
+import { toneStyle } from "@/lib/tone";
 
 interface CoreValue {
   title: string;
@@ -66,6 +68,32 @@ function resolveValueIcon(name?: string) {
   }
 }
 
+// Card colour for a value, from the colour name in its text-* class
+// (e.g. "text-green-500"). Unknown or missing colours use copper.
+const VALUE_TONES: Record<string, string> = {
+  green: "#22c55e",
+  emerald: "#10b981",
+  lime: "#84cc16",
+  teal: "#14b8a6",
+  cyan: "#06b6d4",
+  sky: "#0ea5e9",
+  blue: "#3b82f6",
+  indigo: "#6366f1",
+  violet: "#8b5cf6",
+  purple: "#a855f7",
+  pink: "#ec4899",
+  rose: "#f43f5e",
+  red: "#ef4444",
+  orange: "#f97316",
+  amber: "#f59e0b",
+  yellow: "#eab308",
+};
+
+function valueTone(colorClass?: string) {
+  const name = colorClass?.match(/(?:text|bg)-([a-z]+)-\d+/)?.[1];
+  return (name && VALUE_TONES[name]) || "#b4652f";
+}
+
 export default function AboutPage({ dynamicData }: AboutPageProps) {
   const title = dynamicData?.title || `About ${APP_NAME}`;
   const content =
@@ -116,34 +144,25 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
   };
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in pt-6 pb-12 space-y-12">
-      <div>
-        <h1 className="text-xl sm:text-4xl font-extrabold font-display">
-          {title}
-        </h1>
-        <p className="text-muted-foreground mt-3 text-base sm:text-lg leading-relaxed max-w-3xl">
-          {content}
-        </p>
-      </div>
+    <div className="max-w-5xl mx-auto animate-fade-in pb-12 space-y-12">
+      <PageHeader title={title} description={content} />
 
       {values.length > 0 && (
         <section className="space-y-6">
           <h2 className="text-xl font-bold tracking-tight flex items-center gap-2">
-            <Award className="h-5 w-5 text-muted-foreground" />
+            <Award className="h-5 w-5 text-copper" />
             <span>Our Core Values</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {values.map((value, i) => {
               const IconComp = resolveValueIcon(value.icon);
               return (
-                <Card key={i}>
+                <Card
+                  key={i}
+                  style={toneStyle(valueTone(value.color)) as CSSProperties}
+                >
                   <CardHeader className="flex flex-row items-center gap-4 space-y-0 p-6 pb-3">
-                    <div
-                      className={cn(
-                        "rounded-sm bg-surface-field p-2.5",
-                        value.color || "text-foreground",
-                      )}
-                    >
+                    <div className="tone-chip rounded-sm p-2.5">
                       <IconComp className="h-5 w-5" />
                     </div>
                     <CardTitle className="text-lg font-bold">
@@ -151,7 +170,7 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-6 pt-0">
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                    <p className="tone-sub text-sm leading-relaxed">
                       {value.description}
                     </p>
                   </CardContent>
@@ -165,7 +184,7 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
       {vision && (
         <section className="space-y-4">
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <Globe className="h-5 w-5 text-muted-foreground" />
+            <Globe className="h-5 w-5 text-copper" />
             <span>{vision.heading || "Our Vision"}</span>
           </h2>
           <Card>

@@ -201,14 +201,14 @@ export function AppSidebar({ counts }: { counts: CatalogCounts }) {
   const groups = buildGroups(counts);
   return (
     <Sidebar collapsible="offcanvas" className="h-full">
-      <SidebarHeader className="h-[calc(3.5rem+var(--safe-top))] pt-(--safe-top) border-b flex flex-row items-center px-4">
+      <SidebarHeader className="h-[calc(3.5rem+var(--safe-top))] pt-(--safe-top) flex flex-row items-center px-4">
         <TextLogo />
       </SidebarHeader>
       <SidebarContent className="scrollbar-hide h-full">
         <Suspense fallback={<NavList groups={groups} />}>
           <ActiveNavList groups={groups} />
         </Suspense>
-        <SidebarFooter className="border-t px-4 mt-auto py-3">
+        <SidebarFooter className="px-4 mt-auto py-3">
           <div className="flex items-center justify-between w-full">
             <div className="flex flex-col gap-1">
               <p className="text-[11px] text-muted-foreground font-medium">

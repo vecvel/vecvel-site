@@ -7,6 +7,6 @@ export const fieldClass =
 export const labelClass =
   "mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground";
 
-/** Square icon tile on a surface card. */
+/** Square copper icon tile on a card. */
 export const iconTileClass =
-  "flex shrink-0 items-center justify-center rounded-sm bg-surface-field text-foreground";
+  "copper-chip flex shrink-0 items-center justify-center rounded-sm";

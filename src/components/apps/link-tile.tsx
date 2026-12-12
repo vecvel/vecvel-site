@@ -13,7 +13,10 @@ interface LinkTileProps {
   emptyText?: string;
 }
 
-/** One tile in the "Available on" and "GitHub" grids: a button, or a short status. */
+/**
+ * One tile in the "Available on" and "GitHub" grids: a button, or a short
+ * status. Placed on the app's .tone-card, so it takes the card's colours.
+ */
 export function LinkTile({
   icon: Icon,
   label,
@@ -23,7 +26,7 @@ export function LinkTile({
   emptyText = "Coming soon",
 }: LinkTileProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-sm bg-surface-field p-3">
+    <div className="tone-chip flex flex-col gap-3 rounded-sm p-3">
       <span className="flex items-center gap-2 text-sm font-medium">
         <Icon aria-hidden className="h-4 w-4" />
         {label}
@@ -33,14 +36,14 @@ export function LinkTile({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm bg-primary px-2 text-xs font-semibold text-primary-foreground sm:px-3"
+          className="tone-button inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-xs font-semibold sm:px-3"
         >
           <span className="sm:hidden">{shortAction}</span>
           <span className="hidden sm:inline">{action}</span>
           <ExternalLink aria-hidden className="hidden h-3 w-3 sm:inline" />
         </a>
       ) : (
-        <span className="flex h-9 items-center text-xs text-muted-foreground">
+        <span className="tone-sub flex h-9 items-center text-xs">
           {emptyText}
         </span>
       )}

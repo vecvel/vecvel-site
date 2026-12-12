@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Title block used at the top of every public page. */
+/** Title block at the top of every public page: a frosted copper panel. */
 export function PageHeader({
   title,
   description,
@@ -13,13 +13,13 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="space-y-2">
-      <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
+    <header className="tone-card hero-tone space-y-2 rounded-md px-6 py-7 sm:px-10 sm:py-9">
+      <h1 className="flex items-center gap-3 text-2xl font-extrabold tracking-tight font-display sm:text-4xl">
         {icon}
         {title}
       </h1>
       {description ? (
-        <p className="max-w-3xl text-base text-muted-foreground">
+        <p className="tone-sub max-w-3xl text-base leading-relaxed">
           {description}
         </p>
       ) : null}
@@ -53,10 +53,10 @@ export function EmptyState({
   description: string;
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-md bg-surface px-6 py-12 text-center">
-      <div className="text-muted-foreground">{icon}</div>
+    <div className="tone-card tone-surface flex flex-col items-center gap-3 rounded-md px-6 py-12 text-center">
+      <div className="tone-sub">{icon}</div>
       <p className="font-semibold">{title}</p>
-      <p className="max-w-md text-sm text-muted-foreground">{description}</p>
+      <p className="tone-sub max-w-md text-sm">{description}</p>
     </div>
   );
 }
