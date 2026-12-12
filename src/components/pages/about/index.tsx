@@ -129,22 +129,19 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
       {values.length > 0 && (
         <section className="space-y-6">
           <h2 className="text-xl font-bold tracking-tight flex items-center gap-2">
-            <Award className="h-5 w-5 text-primary" />
+            <Award className="h-5 w-5 text-muted-foreground" />
             <span>Our Core Values</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {values.map((value, i) => {
               const IconComp = resolveValueIcon(value.icon);
               return (
-                <Card
-                  key={i}
-                  className="border border-primary/10 bg-card/65 backdrop-blur-md rounded"
-                >
+                <Card key={i}>
                   <CardHeader className="flex flex-row items-center gap-4 space-y-0 p-6 pb-3">
                     <div
                       className={cn(
-                        "p-2.5 rounded bg-muted/60",
-                        value.color || "text-primary",
+                        "rounded-sm bg-surface-field p-2.5",
+                        value.color || "text-foreground",
                       )}
                     >
                       <IconComp className="h-5 w-5" />
@@ -168,10 +165,10 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
       {vision && (
         <section className="space-y-4">
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <Globe className="h-5 w-5 text-primary" />
+            <Globe className="h-5 w-5 text-muted-foreground" />
             <span>{vision.heading || "Our Vision"}</span>
           </h2>
-          <Card className="border border-primary/10 bg-card/65 backdrop-blur-md rounded">
+          <Card>
             <CardContent className="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
               {vision.paragraphs && vision.paragraphs.length > 0 ? (
                 vision.paragraphs.map((p, idx) => <p key={idx}>{p}</p>)

@@ -125,8 +125,8 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
 
           <div className="relative z-10 pt-8 mt-10 border-t border-border/40 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="whitespace-nowrap text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Available On
+              <span className="whitespace-nowrap text-xs font-medium text-muted-foreground">
+                Available on
               </span>
               <div className="flex items-center gap-1.5">
                 {livePlatforms.map(({ key, label, icon: Icon }) => (
@@ -205,11 +205,8 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
         </section>
       )}
 
-      <section className="border border-primary/10 bg-card/65 backdrop-blur-md rounded p-8 lg:p-12 relative overflow-hidden">
-        <div className="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
-        <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-
-        <div className="relative grid lg:grid-cols-2 gap-12 items-center">
+      <section className="rounded-md bg-surface p-8 lg:p-12">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-left">
             <h2 className="text-3xl font-extrabold font-display leading-tight">
               {trustHeading} <br />
@@ -221,7 +218,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             <ul className="space-y-4">
               {featuresList.map((text, i) => (
                 <li key={i} className="flex items-start gap-3 font-semibold">
-                  <div className="w-5 h-5 mt-0.5 rounded bg-primary/20 text-primary flex items-center justify-center">
+                  <div className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-xs bg-surface-field text-foreground">
                     <Check className="w-3 h-3" />
                   </div>
                   {text}
@@ -230,13 +227,13 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             </ul>
           </div>
           <div className="relative">
-            <Card className="border border-primary/10 bg-card/65 backdrop-blur-md rounded overflow-hidden">
+            <Card className="overflow-hidden bg-surface-field">
               <CardHeader className="p-0">
-                <div className="bg-primary/5 p-8 border-b">
-                  <Smartphone className="w-12 h-12 text-primary mx-auto" />
+                <div className="p-8 pb-0">
+                  <Smartphone className="mx-auto h-12 w-12 text-foreground" />
                 </div>
                 <div className="p-6 text-center space-y-2">
-                  <p className="text-xs font-bold uppercase text-primary tracking-widest">
+                  <p className="text-xs font-medium text-muted-foreground">
                     {promoTag}
                   </p>
                   <h3 className="text-xl font-bold">{promoTitle}</h3>

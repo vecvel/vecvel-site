@@ -13,6 +13,12 @@ import { useState } from "react";
 import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { toast } from "sonner";
+import { PageHeader } from "@/components/apps/page-header";
+import {
+  fieldClass,
+  iconTileClass,
+  labelClass,
+} from "@/components/common/form-styles";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -147,34 +153,15 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in pt-6 pb-12 space-y-12">
-      <div>
-        <h1 className="text-xl sm:text-4xl font-extrabold font-display">
-          {(() => {
-            const parts = introTitle.split(" ");
-            if (parts.length > 1) {
-              const lastWord = parts.pop();
-              return (
-                <>
-                  {parts.join(" ")}{" "}
-                  <span className="text-primary">{lastWord}</span>
-                </>
-              );
-            }
-            return <span className="text-primary">{introTitle}</span>;
-          })()}
-        </h1>
-        <p className="text-muted-foreground mt-2 max-w-2xl text-base sm:text-lg leading-relaxed">
-          {introDescription}
-        </p>
-      </div>
+    <div className="space-y-8 pb-12">
+      <PageHeader title={introTitle} description={introDescription} />
 
       <div className="grid grid-cols-1 h-full lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 h-full">
-          <Card className="border h-full border-primary/10 bg-card/65 backdrop-blur-md rounded">
+          <Card className="h-full">
             <CardHeader className="p-6 sm:p-8 pb-4">
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded bg-primary/10 text-primary">
+                <div className={cn(iconTileClass, "p-2.5")}>
                   <MessageSquare className="h-5 w-5" />
                 </div>
                 <div>
@@ -191,7 +178,7 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
             <CardContent className="p-6 sm:p-8 pt-2">
               {isSubmitted ? (
                 <div className="py-12 px-4 text-center space-y-4 animate-fade-in">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mx-auto flex items-center justify-center">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-success">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
                   <h3 className="text-xl font-bold">Message Received!</h3>
@@ -212,9 +199,8 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-primary" /> Your Name
-                        *
+                      <label className={labelClass}>
+                        <User className="w-3.5 h-3.5" /> Your Name *
                       </label>
                       <input
                         type="text"
@@ -223,14 +209,13 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="John Doe"
                         maxLength={100}
-                        className="w-full px-3.5 py-2.5 text-sm rounded border border-input bg-background/70 focus:bg-background focus:outline-none focus:ring-0 focus:border-input transition-all"
+                        className={fieldClass}
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-primary" /> Email
-                        Address
+                      <label className={labelClass}>
+                        <Mail className="w-3.5 h-3.5" /> Email Address
                       </label>
                       <input
                         type="email"
@@ -238,16 +223,16 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="john@example.com"
                         maxLength={150}
-                        className="w-full px-3.5 py-2.5 text-sm rounded border border-input bg-background/70 focus:bg-background focus:outline-none focus:ring-0 focus:border-input transition-all"
+                        className={fieldClass}
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <Phone className="w-3.5 h-3.5 text-primary" /> Phone /
-                        WhatsApp (Optional)
+                      <label className={labelClass}>
+                        <Phone className="w-3.5 h-3.5" /> Phone / WhatsApp
+                        (Optional)
                       </label>
                       <input
                         type="tel"
@@ -255,13 +240,13 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                         onChange={(e) => setMobile(e.target.value)}
                         placeholder="+1 (555) 000-0000"
                         maxLength={30}
-                        className="w-full px-3.5 py-2.5 text-sm rounded border border-input bg-background/70 focus:bg-background focus:outline-none focus:ring-0 focus:border-input transition-all"
+                        className={fieldClass}
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <Tag className="w-3.5 h-3.5 text-primary" /> Subject
+                      <label className={labelClass}>
+                        <Tag className="w-3.5 h-3.5" /> Subject
                       </label>
                       <input
                         type="text"
@@ -269,15 +254,14 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                         onChange={(e) => setSubject(e.target.value)}
                         placeholder="Feedback / Support / Partnership"
                         maxLength={150}
-                        className="w-full px-3.5 py-2.5 text-sm rounded border border-input bg-background/70 focus:bg-background focus:outline-none focus:ring-0 focus:border-input transition-all"
+                        className={fieldClass}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                      <MessageSquare className="w-3.5 h-3.5 text-primary" />{" "}
-                      Message *
+                    <label className={labelClass}>
+                      <MessageSquare className="w-3.5 h-3.5" /> Message *
                     </label>
                     <textarea
                       required
@@ -286,7 +270,7 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="How can we help you today? Please share any feedback, questions, or ideas..."
                       maxLength={5000}
-                      className="w-full px-3.5 py-2.5 text-sm rounded border border-input bg-background/70 focus:bg-background focus:outline-none focus:ring-0 focus:border-input transition-all resize-y"
+                      className={cn(fieldClass, "resize-y")}
                     />
                     <div className="flex justify-between text-[11px] text-muted-foreground mt-1">
                       <span>Minimum 5 characters</span>
@@ -298,7 +282,7 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                     type="submit"
                     size="lg"
                     disabled={isSubmitting}
-                    className="w-full rounded text-base font-semibold gap-2 shadow-md hover:shadow-lg transition-all"
+                    className="w-full gap-2 rounded-sm text-base font-semibold"
                   >
                     {isSubmitting ? (
                       <>
@@ -322,14 +306,9 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
           <div className="space-y-4">
             {contactMethods.map((method, i) => {
               const CardContentWrapper = (
-                <Card className="group border border-primary/10 bg-card/65 backdrop-blur-md rounded transition-colors cursor-pointer">
+                <Card>
                   <CardContent className="p-5 flex items-center gap-4">
-                    <div
-                      className={cn(
-                        "p-3 rounded shrink-0",
-                        method.iconColorClass,
-                      )}
-                    >
+                    <div className={cn(iconTileClass, "p-3")}>
                       <method.icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -339,7 +318,7 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                       <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
                         {method.description}
                       </p>
-                      <p className="text-xs font-semibold text-primary group-hover:underline truncate mt-1">
+                      <p className="mt-1 truncate text-xs font-semibold text-foreground">
                         {method.value}
                       </p>
                     </div>
@@ -373,9 +352,9 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
             })}
           </div>
 
-          <Card className="border border-primary/10 bg-card/65 backdrop-blur-md rounded p-5">
+          <Card className="p-5">
             <div className="flex gap-3.5 items-start">
-              <div className="p-2.5 rounded bg-primary/10 text-primary shrink-0 mt-0.5">
+              <div className={cn(iconTileClass, "mt-0.5 p-2.5")}>
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div className="space-y-1">
@@ -388,7 +367,7 @@ export default function ContactPage({ siteSettings = {} }: ContactPageProps) {
                       {collabDescription}{" "}
                       <a
                         href={`mailto:${emailVal}`}
-                        className="text-primary underline font-medium"
+                        className="font-medium text-foreground underline"
                       >
                         {emailVal}
                       </a>

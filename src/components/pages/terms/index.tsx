@@ -42,7 +42,7 @@ export default function TermsPage({
         </p>
       </div>
 
-      <Card className="border border-primary/10 bg-card/65 backdrop-blur-md rounded">
+      <Card>
         <CardContent className="p-6 sm:p-10">
           <MarkdownRenderer content={content} />
         </CardContent>

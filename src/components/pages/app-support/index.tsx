@@ -12,10 +12,16 @@ import {
 } from "react-icons/hi2";
 import { toast } from "sonner";
 import { AppSubpageHeader } from "@/components/apps/app-subpage-header";
+import {
+  fieldClass,
+  iconTileClass,
+  labelClass,
+} from "@/components/common/form-styles";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_NAME, SUPPORT_EMAIL } from "@/data/constants";
 import { PLATFORMS, type PlatformKey } from "@/lib/platforms";
+import { cn } from "@/lib/utils";
 import type { Item } from "@/types/apps";
 
 interface AppSupportPageProps {
@@ -112,7 +118,7 @@ export default function AppSupportPage({
           <Card className="border-0 bg-surface rounded-md shadow-none">
             <CardHeader className="p-6 sm:p-8 pb-4">
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded bg-primary/10 text-primary shrink-0 mt-0.5">
+                <div className={cn(iconTileClass, "mt-0.5 p-2.5")}>
                   <HiOutlineChatBubbleLeftRight className="h-5 w-5" />
                 </div>
                 <div>
@@ -129,7 +135,7 @@ export default function AppSupportPage({
 
             <CardContent className="p-6 sm:p-8 pt-2">
               {isSubmitted ? (
-                <div className="p-6 rounded bg-emerald-500/10 border border-emerald-500/20 text-center space-y-3">
+                <div className="space-y-3 rounded-md bg-success/10 p-6 text-center">
                   <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mx-auto flex items-center justify-center">
                     <HiOutlineCheckCircle className="w-10 h-10" />
                   </div>
@@ -152,9 +158,8 @@ export default function AppSupportPage({
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <HiOutlineUser className="w-3.5 h-3.5 text-primary" />{" "}
-                        Your Name *
+                      <label className={labelClass}>
+                        <HiOutlineUser className="w-3.5 h-3.5" /> Your Name *
                       </label>
                       <input
                         type="text"
@@ -163,14 +168,14 @@ export default function AppSupportPage({
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Alex Smith"
                         maxLength={100}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-sm bg-surface-field"
+                        className={fieldClass}
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <HiOutlineEnvelope className="w-3.5 h-3.5 text-primary" />{" "}
-                        Email Address *
+                      <label className={labelClass}>
+                        <HiOutlineEnvelope className="w-3.5 h-3.5" /> Email
+                        Address *
                       </label>
                       <input
                         type="email"
@@ -179,18 +184,15 @@ export default function AppSupportPage({
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@example.com"
                         maxLength={150}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-sm bg-surface-field"
+                        className={fieldClass}
                       />
                     </div>
                   </div>
 
                   {app.platforms.length > 1 && (
                     <div>
-                      <label
-                        htmlFor="support-platform"
-                        className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5"
-                      >
-                        <HiOutlineDevicePhoneMobile className="w-3.5 h-3.5 text-primary" />{" "}
+                      <label htmlFor="support-platform" className={labelClass}>
+                        <HiOutlineDevicePhoneMobile className="w-3.5 h-3.5" />{" "}
                         Platform
                       </label>
                       <select
@@ -199,7 +201,7 @@ export default function AppSupportPage({
                         onChange={(e) =>
                           setPlatform(e.target.value as PlatformKey | "")
                         }
-                        className="w-full px-3.5 py-2.5 text-sm rounded-sm bg-surface-field appearance-none"
+                        className={cn(fieldClass, "appearance-none")}
                       >
                         <option value="">Which platform are you using?</option>
                         {app.platforms.map((key) => (
@@ -213,9 +215,8 @@ export default function AppSupportPage({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <HiOutlineTag className="w-3.5 h-3.5 text-primary" />{" "}
-                        App Version
+                      <label className={labelClass}>
+                        <HiOutlineTag className="w-3.5 h-3.5" /> App Version
                       </label>
                       <input
                         type="text"
@@ -223,13 +224,13 @@ export default function AppSupportPage({
                         onChange={(e) => setAppVersion(e.target.value)}
                         placeholder="e.g. 1.0.0"
                         maxLength={50}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-sm bg-surface-field"
+                        className={fieldClass}
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                        <HiOutlineDevicePhoneMobile className="w-3.5 h-3.5 text-primary" />{" "}
+                      <label className={labelClass}>
+                        <HiOutlineDevicePhoneMobile className="w-3.5 h-3.5" />{" "}
                         Device / OS (Optional)
                       </label>
                       <input
@@ -238,15 +239,14 @@ export default function AppSupportPage({
                         onChange={(e) => setDeviceInfo(e.target.value)}
                         placeholder="e.g. Pixel 8, Android 14"
                         maxLength={100}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-sm bg-surface-field"
+                        className={fieldClass}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                      <HiOutlineTag className="w-3.5 h-3.5 text-primary" />{" "}
-                      Subject *
+                    <label className={labelClass}>
+                      <HiOutlineTag className="w-3.5 h-3.5" /> Subject *
                     </label>
                     <input
                       type="text"
@@ -255,13 +255,13 @@ export default function AppSupportPage({
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="e.g. Bug report, question about calculations, or feature idea"
                       maxLength={150}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-sm bg-surface-field"
+                      className={fieldClass}
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold uppercase text-muted-foreground mb-1.5 flex items-center gap-1.5">
-                      <HiOutlineChatBubbleLeftRight className="w-3.5 h-3.5 text-primary" />{" "}
+                    <label className={labelClass}>
+                      <HiOutlineChatBubbleLeftRight className="w-3.5 h-3.5" />{" "}
                       Describe Your Issue / Message *
                     </label>
                     <textarea
@@ -271,7 +271,7 @@ export default function AppSupportPage({
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={`Please describe what happened, any error messages, or what assistance you need with ${app.title}...`}
                       maxLength={5000}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-sm bg-surface-field resize-y"
+                      className={cn(fieldClass, "resize-y")}
                     />
                     <div className="flex justify-between text-[11px] text-muted-foreground mt-1">
                       <span>Minimum 5 characters</span>
@@ -306,7 +306,7 @@ export default function AppSupportPage({
         <div className="lg:col-span-5 space-y-6">
           <Card className="border-0 bg-surface rounded-md shadow-none p-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded bg-primary/10 text-primary">
+              <div className={cn(iconTileClass, "p-2")}>
                 <HiOutlineEnvelope className="w-5 h-5" />
               </div>
               <div>

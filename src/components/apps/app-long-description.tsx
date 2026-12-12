@@ -25,7 +25,7 @@ export function AppLongDescription({ content }: { content: string }) {
                     {keywordsList.map((kw, kwIdx) => (
                       <span
                         key={kwIdx}
-                        className="px-2.5 py-0.5 rounded text-xs bg-primary/10 text-primary font-medium"
+                        className="px-2.5 py-0.5 rounded text-xs bg-surface-field text-foreground font-medium"
                       >
                         {kw}
                       </span>
@@ -96,7 +96,7 @@ export function AppLongDescription({ content }: { content: string }) {
                           key={lineIdx}
                           className="text-sm leading-relaxed flex items-start gap-2.5 pt-2"
                         >
-                          <span className="rounded-full bg-primary/10 text-primary shrink-0 mt-0.5 flex items-center justify-center h-5 w-5 text-[10px] font-bold">
+                          <span className="rounded-full bg-surface-field text-foreground shrink-0 mt-0.5 flex items-center justify-center h-5 w-5 text-[10px] font-bold">
                             {checkCount}
                           </span>
                           <span className="space-x-1">
@@ -116,7 +116,7 @@ export function AppLongDescription({ content }: { content: string }) {
                         key={lineIdx}
                         className="font-semibold text-muted-foreground text-sm flex items-start gap-2.5 pt-2"
                       >
-                        <span className="rounded-full bg-primary/10 text-primary shrink-0 mt-0.5 flex items-center justify-center h-5 w-5 text-[10px] font-bold">
+                        <span className="rounded-full bg-surface-field text-foreground shrink-0 mt-0.5 flex items-center justify-center h-5 w-5 text-[10px] font-bold">
                           {checkCount}
                         </span>
                         <span>{cleanLine}</span>
