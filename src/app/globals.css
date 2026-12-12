@@ -607,20 +607,17 @@ input[type="time"]::-webkit-datetime-edit-text {
   color: #f2f3f5;
 }
 
-/* Selected row or segment: liquid glass. A translucent fill with a bright
-   inner edge and a soft sheen from the top, blurring what is behind it, and
-   only a hairline of shadow. */
+/* Selected row or segment: liquid glass. A translucent fill with a soft
+   sheen from the top and a bright top edge, blurring what is behind it. No
+   outline, and only a faint wide glow underneath. */
 .ios-pill {
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 78%), rgb(255 255 255 / 52%));
+    linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 62%));
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
   backdrop-filter: blur(16px) saturate(1.6);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 95%),
-    inset 0 0 0 0.5px rgb(255 255 255 / 70%),
-    inset 0 -1px 1px rgb(20 22 26 / 3%),
-    0 0 0 0.5px rgb(20 22 26 / 5%),
-    0 1px 3px rgb(20 22 26 / 4%);
+    inset 0 1px 0 rgb(255 255 255 / 90%),
+    0 2px 10px rgb(20 22 26 / 3%);
 }
 
 .dark .ios-pill {
