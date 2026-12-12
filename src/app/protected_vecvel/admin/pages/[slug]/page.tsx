@@ -246,7 +246,7 @@ export default function PageEditorPage({
         <div className="flex items-center gap-3">
           <Link
             href={`${ADMIN_BASE_PATH}/pages`}
-            className="p-2 rounded border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+            className="p-2 rounded-sm bg-surface-field text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             title="Back to Pages"
           >
             <HiOutlineArrowLeft className="h-5 w-5" />
@@ -263,7 +263,7 @@ export default function PageEditorPage({
           <Link
             href={`/${slug}`}
             target="_blank"
-            className="inline-flex items-center gap-1.5 px-3 py-2 border border-input rounded text-xs font-medium bg-card hover:bg-accent transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm text-xs font-medium bg-surface-field hover:bg-accent transition-colors"
           >
             <HiOutlineGlobeAlt className="h-4 w-4" />
             <span>View Public</span>
@@ -290,9 +290,9 @@ export default function PageEditorPage({
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded p-6 shadow-xs space-y-6">
+      <div className="tone-card tone-surface rounded-md p-6 space-y-6">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+          <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
             Page Title
           </label>
           <input
@@ -302,13 +302,13 @@ export default function PageEditorPage({
               setTitle(e.target.value);
               setHasChanges(true);
             }}
-            className="w-full px-3.5 py-2.5 text-base font-semibold border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full px-3.5 py-2.5 text-base font-semibold rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
             placeholder="e.g. Privacy Policy"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+          <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
             Meta Description (for SEO)
           </label>
           <textarea
@@ -318,14 +318,14 @@ export default function PageEditorPage({
               setDescription(e.target.value);
               setHasChanges(true);
             }}
-            className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
             placeholder="Short description of this page..."
           />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <label className="block text-xs font-semibold text-muted-foreground">
               Page Content (Markdown / Text)
             </label>
             <div className="inline-flex rounded border border-border p-0.5 bg-muted/30">
@@ -367,7 +367,7 @@ export default function PageEditorPage({
               placeholder="Write page content in visual editor or toggle Source view..."
             />
           ) : (
-            <div className="w-full min-h-[350px] p-6 border border-input rounded bg-muted/10 overflow-y-auto">
+            <div className="w-full min-h-[350px] p-6 rounded-sm bg-surface-field overflow-y-auto">
               <MarkdownRenderer content={content} />
             </div>
           )}
@@ -412,7 +412,7 @@ export default function PageEditorPage({
               <div className="space-y-6">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                    <h4 className="text-sm font-bold text-muted-foreground">
                       Core Values Cards ({aboutValues.length})
                     </h4>
                     <button
@@ -429,7 +429,7 @@ export default function PageEditorPage({
                     {aboutValues.map((card, index) => (
                       <div
                         key={index}
-                        className="bg-card border border-border rounded p-4 space-y-3 relative shadow-xs"
+                        className="tone-card tone-surface rounded-md p-4 space-y-3 relative"
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-muted-foreground">
@@ -459,7 +459,7 @@ export default function PageEditorPage({
                                 e.target.value,
                               )
                             }
-                            className="w-full px-2.5 py-1.5 text-xs font-medium border border-input rounded bg-background"
+                            className="w-full px-2.5 py-1.5 text-xs font-medium rounded-sm bg-surface-field"
                           />
                         </div>
 
@@ -477,7 +477,7 @@ export default function PageEditorPage({
                                 e.target.value,
                               )
                             }
-                            className="w-full px-2.5 py-1.5 text-xs border border-input rounded bg-background"
+                            className="w-full px-2.5 py-1.5 text-xs rounded-sm bg-surface-field"
                           />
                         </div>
 
@@ -495,7 +495,7 @@ export default function PageEditorPage({
                                   e.target.value,
                                 )
                               }
-                              className="w-full px-2 py-1.5 text-xs border border-input rounded bg-background"
+                              className="w-full px-2 py-1.5 text-xs rounded-sm bg-surface-field"
                             >
                               <option value="Shield">Shield</option>
                               <option value="Zap">Zap</option>
@@ -530,7 +530,7 @@ export default function PageEditorPage({
                                 );
                               }}
                               placeholder="text-green-500"
-                              className="w-full px-2 py-1.5 text-xs border border-input rounded bg-background"
+                              className="w-full px-2 py-1.5 text-xs rounded-sm bg-surface-field"
                             />
                           </div>
                         </div>
@@ -540,7 +540,7 @@ export default function PageEditorPage({
                 </div>
 
                 <div className="space-y-3 pt-3 border-t border-primary/15">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                  <h4 className="text-sm font-bold text-muted-foreground">
                     Vision Section
                   </h4>
                   <div>
@@ -558,7 +558,7 @@ export default function PageEditorPage({
                           aboutVisionParagraphs,
                         );
                       }}
-                      className="w-full px-3 py-2 text-sm font-semibold border border-input rounded bg-background"
+                      className="w-full px-3 py-2 text-sm font-semibold rounded-sm bg-surface-field"
                       placeholder="Our Vision"
                     />
                   </div>
@@ -578,7 +578,7 @@ export default function PageEditorPage({
                           e.target.value,
                         );
                       }}
-                      className="w-full px-3 py-2 text-sm border border-input rounded bg-background"
+                      className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field"
                       placeholder="Paragraph 1&#10;&#10;Paragraph 2"
                     />
                   </div>
@@ -591,7 +591,7 @@ export default function PageEditorPage({
         {(slug !== "about" || metadataViewMode === "json") && (
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <label className="block text-xs font-semibold text-muted-foreground">
                 Custom Metadata (JSON)
               </label>
               <span className="text-[11px] text-muted-foreground">
@@ -605,7 +605,7 @@ export default function PageEditorPage({
                 setMetadataJson(e.target.value);
                 setHasChanges(true);
               }}
-              className="w-full px-3.5 py-2.5 text-xs border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 leading-relaxed"
+              className="w-full px-3.5 py-2.5 text-xs rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 leading-relaxed"
               placeholder="{}"
             />
           </div>

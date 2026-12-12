@@ -504,11 +504,11 @@ export default function AppsAdminPage() {
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded shadow-xs overflow-hidden">
+      <div className="tone-card tone-surface rounded-md overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-border bg-muted/30 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <tr className="border-b border-border bg-muted/30 text-xs font-semibold text-muted-foreground">
                 <th className="py-3.5 px-3 text-center w-24">Order</th>
                 <th className="py-3.5 px-4">App / Game</th>
                 <th className="py-3.5 px-4">Platforms</th>
@@ -591,14 +591,14 @@ export default function AppsAdminPage() {
                                 (e.target as HTMLInputElement).blur();
                               }
                             }}
-                            className="w-12 h-7 text-center text-xs font-medium border border-input rounded bg-background text-foreground outline-none focus:outline-none focus:ring-0 focus-visible:ring-0 shadow-2xs"
+                            className="w-12 h-7 text-center text-xs font-medium rounded-sm bg-surface-field text-foreground outline-none focus:outline-none focus:ring-0 focus-visible:ring-0"
                             title="Edit sort order number directly and press Enter or click outside to save"
                           />
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded bg-muted flex items-center justify-center font-bold text-xs uppercase overflow-hidden border border-border shrink-0">
+                          <div className="h-10 w-10 rounded bg-muted flex items-center justify-center font-bold text-xs overflow-hidden border border-border shrink-0">
                             {app.icon?.startsWith("http") ||
                             app.icon?.startsWith("/") ? (
                               <img
@@ -666,7 +666,7 @@ export default function AppsAdminPage() {
                               }}
                               disabled={isSavingVersion}
                               placeholder="1.0.0"
-                              className="w-20 px-2 py-1 text-xs border border-input rounded bg-background text-foreground outline-none focus:outline-none focus:ring-0 focus-visible:ring-0 focus:border-input font-medium"
+                              className="w-20 px-2 py-1 text-xs rounded-sm bg-surface-field text-foreground outline-none focus:outline-none focus:ring-0 focus-visible:ring-0 font-medium"
                             />
                             <button
                               type="button"

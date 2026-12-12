@@ -39,10 +39,10 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+    <main className="frame-surface flex min-h-dvh items-center justify-center px-4 py-12">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center space-y-3">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded bg-primary/10 overflow-hidden shadow-xs">
+          <div className="tone-card hero-tone inline-flex h-16 w-16 items-center justify-center rounded-2xl">
             <Image
               src="/logo.png"
               alt="Vecvel Logo"
@@ -60,12 +60,12 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        <div className="rounded border border-border bg-card p-8 shadow-sm">
+        <div className="tone-card tone-surface rounded-md p-8">
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2"
+                className="block text-xs font-semibold text-muted-foreground mb-2"
               >
                 Admin Email
               </label>
@@ -74,7 +74,7 @@ export default function AdminLoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input transition-all placeholder:text-muted-foreground/60"
+                className="w-full px-4 py-2.5 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0 transition-all placeholder:text-muted-foreground/60"
                 placeholder="you@vecvel.com"
                 disabled={isLoading}
                 required
@@ -85,7 +85,7 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2"
+                className="block text-xs font-semibold text-muted-foreground mb-2"
               >
                 Password
               </label>
@@ -94,7 +94,7 @@ export default function AdminLoginPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2.5 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input transition-all placeholder:text-muted-foreground/60"
+                className="w-full px-4 py-2.5 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0 transition-all placeholder:text-muted-foreground/60"
                 placeholder="••••••••••••"
                 disabled={isLoading}
                 required

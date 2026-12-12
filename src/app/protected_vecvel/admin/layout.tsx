@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   HiOutlineArrowRightOnRectangle,
   HiOutlineBars3,
@@ -16,6 +16,7 @@ import {
   HiOutlineSquare3Stack3D,
   HiOutlineXMark,
 } from "react-icons/hi2";
+import { useCanvasScrollReset } from "@/components/common/use-canvas-scroll-reset";
 import {
   ADMIN_BASE_PATH,
   ADMIN_NAV_GROUPS,
@@ -51,10 +52,10 @@ function NavLinkItem({
     <Link
       href={href}
       className={cn(
-        "group flex items-center gap-3 rounded px-3 py-2.5 text-sm font-medium transition-all duration-200",
+        "group flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium transition-all duration-200",
         isActive
-          ? "bg-primary/10 text-primary font-semibold"
-          : "text-muted-foreground hover:bg-accent hover:text-foreground",
+          ? "bg-sidebar-accent text-foreground font-semibold"
+          : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
       )}
     >
       <span
@@ -120,9 +121,9 @@ function Sidebar({
   }
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 flex w-72 flex-col border-r border-border bg-card">
-      <div className="flex shrink-0 items-center gap-3 border-b border-border px-5 py-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded bg-primary/10 overflow-hidden shrink-0">
+    <aside className="fixed inset-y-0 left-0 z-30 flex w-72 flex-col">
+      <div className="flex shrink-0 items-center gap-3 px-5 py-4">
+        <div className="tone-card hero-tone flex h-9 w-9 items-center justify-center rounded-lg shrink-0">
           <Image
             src="/logo.png"
             alt="Vecvel Logo"
@@ -152,7 +153,7 @@ function Sidebar({
               <button
                 type="button"
                 onClick={() => toggleGroup(group.label)}
-                className="flex w-full items-center justify-between rounded px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                className="flex w-full items-center justify-between rounded px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
               >
                 <span>{group.label}</span>
                 <HiOutlineChevronDown
@@ -171,7 +172,7 @@ function Sidebar({
                     : "max-h-0 opacity-0",
                 )}
               >
-                <div className="space-y-1 pl-2 border-l-2 border-border ml-1.5">
+                <div className="space-y-1 pl-1">
                   {group.links.map((link) => (
                     <NavLinkItem
                       key={link.href}
@@ -193,7 +194,7 @@ function Sidebar({
         })}
       </nav>
 
-      <div className="shrink-0 border-t border-border p-3 space-y-1">
+      <div className="shrink-0 p-3 space-y-1">
         <Link
           href="/"
           target="_blank"
@@ -258,14 +259,14 @@ function MobileSidebar({
         />
         <div
           className={cn(
-            "absolute inset-y-0 left-0 w-72 bg-card border-r border-border shadow-2xl transition-all duration-300 ease-out",
+            "frame-surface absolute inset-y-0 left-0 w-72 shadow-2xl transition-all duration-300 ease-out",
             open ? "translate-x-0" : "-translate-x-full",
           )}
         >
           <div className="flex h-full flex-col">
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+            <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded bg-primary/10 overflow-hidden shrink-0">
+                <div className="tone-card hero-tone flex h-9 w-9 items-center justify-center rounded-lg shrink-0">
                   <Image
                     src="/logo.png"
                     alt="Vecvel Logo"
@@ -297,7 +298,7 @@ function MobileSidebar({
             <div className="flex-1 overflow-y-auto px-3 py-4 space-y-3">
               {ADMIN_NAV_GROUPS.map((group) => (
                 <div key={group.label} className="mb-2">
-                  <p className="px-3 py-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                  <p className="px-3 py-1 text-xs font-bold text-muted-foreground">
                     {group.label}
                   </p>
                   <div className="space-y-0.5 pl-1">
@@ -313,8 +314,8 @@ function MobileSidebar({
                           className={cn(
                             "relative flex items-center gap-3 rounded px-3 py-2.5 text-sm font-medium transition-all duration-200",
                             active
-                              ? "bg-primary/10 text-primary font-semibold"
-                              : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                              ? "bg-sidebar-accent text-foreground font-semibold"
+                              : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
                           )}
                         >
                           <span
@@ -340,7 +341,7 @@ function MobileSidebar({
               ))}
             </div>
 
-            <div className="shrink-0 border-t border-border p-3 space-y-1">
+            <div className="shrink-0 p-3 space-y-1">
               <button
                 type="button"
                 onClick={() => {
@@ -371,6 +372,8 @@ export default function AdminLayout({
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(!isLoginPage);
   const [unreadCount, setUnreadCount] = useState(0);
+  const mainRef = useRef<HTMLElement>(null);
+  useCanvasScrollReset(mainRef);
 
   const fetchUnread = useCallback(async () => {
     try {
@@ -438,7 +441,7 @@ export default function AdminLayout({
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
+      <div className="frame-surface flex items-center justify-center min-h-dvh">
         <div className="text-center">
           <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
           <p className="mt-4 text-sm text-muted-foreground">
@@ -454,7 +457,9 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    // Same shell as the public site: a frosted copper frame around a rounded
+    // canvas that scrolls on its own from md up.
+    <div className="frame-surface min-h-dvh text-foreground md:h-dvh md:overflow-hidden md:py-2 md:pr-2 md:pl-72">
       <div className="hidden md:block">
         <Sidebar
           pathname={pathname}
@@ -469,7 +474,12 @@ export default function AdminLayout({
         unreadCount={unreadCount}
       />
 
-      <main className="md:ml-72 min-h-screen">{children}</main>
+      <main
+        ref={mainRef}
+        className="min-h-dvh bg-background md:h-full md:min-h-0 md:overflow-y-auto md:rounded-xl"
+      >
+        {children}
+      </main>
     </div>
   );
 }

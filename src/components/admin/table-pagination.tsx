@@ -62,7 +62,7 @@ export function TablePagination({
                 onPageSizeChange(Number(e.target.value));
                 onPageChange(1);
               }}
-              className="pl-2 pr-6 py-1 border border-input rounded bg-card text-foreground text-xs font-medium focus:outline-none focus:ring-0 focus:border-input cursor-pointer"
+              className="pl-2 pr-6 py-1 rounded-sm bg-surface-field text-foreground text-xs font-medium focus:outline-none focus:ring-0 cursor-pointer"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -80,7 +80,7 @@ export function TablePagination({
             type="button"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="inline-flex items-center justify-center p-1.5 rounded border border-input bg-card text-foreground hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center justify-center p-1.5 rounded-sm bg-surface-field text-foreground hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             title="Previous page"
           >
             <HiChevronLeft className="h-4 w-4" />
@@ -96,7 +96,7 @@ export function TablePagination({
                   className={`min-w-8 h-8 px-2 rounded text-xs font-semibold transition-colors ${
                     currentPage === p
                       ? "bg-primary text-primary-foreground font-bold shadow-xs"
-                      : "border border-input bg-card hover:bg-accent text-foreground"
+                      : "bg-surface-field hover:bg-accent text-foreground"
                   }`}
                 >
                   {p}
@@ -116,7 +116,7 @@ export function TablePagination({
             type="button"
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage >= totalPages}
-            className="inline-flex items-center justify-center p-1.5 rounded border border-input bg-card text-foreground hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center justify-center p-1.5 rounded-sm bg-surface-field text-foreground hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             title="Next page"
           >
             <HiChevronRight className="h-4 w-4" />

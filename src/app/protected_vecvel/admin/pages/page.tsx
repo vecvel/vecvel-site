@@ -109,9 +109,9 @@ export default function PagesManagementPage() {
         />
       </div>
 
-      <div className="bg-card border border-border rounded shadow-xs overflow-hidden">
+      <div className="tone-card tone-surface rounded-md overflow-hidden">
         <div className="px-6 py-4 border-b border-border bg-muted/20">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+          <h2 className="text-sm font-bold text-muted-foreground">
             All Pages ({filteredPages.length})
           </h2>
         </div>
@@ -163,7 +163,7 @@ export default function PagesManagementPage() {
 
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-card border border-border rounded max-w-md w-full p-6 shadow-2xl space-y-5">
+          <div className="tone-card tone-surface rounded-md max-w-md w-full p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="font-bold text-lg">Create New CMS Page</h3>
               <button
@@ -177,7 +177,7 @@ export default function PagesManagementPage() {
 
             <form onSubmit={handleCreatePage} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase text-muted-foreground mb-1">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">
                   Page Title *
                 </label>
                 <input
@@ -192,13 +192,13 @@ export default function PagesManagementPage() {
                       );
                     }
                   }}
-                  className="w-full px-3 py-2 text-sm border border-input rounded bg-background"
+                  className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field"
                   placeholder="e.g. Terms of Service"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase text-muted-foreground mb-1">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">
                   URL Slug *
                 </label>
                 <input
@@ -210,20 +210,20 @@ export default function PagesManagementPage() {
                       e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, "-"),
                     )
                   }
-                  className="w-full px-3 py-2 text-sm border border-input rounded bg-background"
+                  className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field"
                   placeholder="e.g. terms-of-service"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase text-muted-foreground mb-1">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">
                   Meta Description
                 </label>
                 <textarea
                   rows={2}
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-input rounded bg-background"
+                  className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field"
                   placeholder="Short description for SEO"
                 />
               </div>
@@ -232,7 +232,7 @@ export default function PagesManagementPage() {
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="px-4 py-2 border border-input rounded text-sm font-medium hover:bg-accent"
+                  className="px-4 py-2 rounded-sm text-sm font-medium hover:bg-accent bg-surface-field"
                 >
                   Cancel
                 </button>

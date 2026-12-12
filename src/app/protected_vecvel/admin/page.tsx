@@ -94,7 +94,7 @@ export default function AdminDashboardPage() {
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center gap-2 px-4 py-2 border border-input bg-card text-foreground rounded text-sm font-medium hover:bg-accent transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-surface-field text-foreground rounded-sm text-sm font-medium hover:bg-accent transition-colors"
           >
             <span>Live Site</span>
             <HiOutlineArrowUpRight className="h-4 w-4" />
@@ -103,9 +103,9 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-card border border-border rounded p-5 shadow-xs flex items-center justify-between">
+        <div className="tone-card tone-surface rounded-md p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+            <p className="text-xs font-semibold text-muted-foreground mb-1">
               Total Catalog Apps
             </p>
             <div className="text-3xl font-extrabold">
@@ -117,9 +117,9 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-card border border-border rounded p-5 shadow-xs flex items-center justify-between">
+        <div className="tone-card tone-surface rounded-md p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+            <p className="text-xs font-semibold text-muted-foreground mb-1">
               CMS Pages
             </p>
             <div className="text-3xl font-extrabold">
@@ -131,9 +131,9 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-card border border-border rounded p-5 shadow-xs flex items-center justify-between">
+        <div className="tone-card tone-surface rounded-md p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+            <p className="text-xs font-semibold text-muted-foreground mb-1">
               Contact Messages
             </p>
             <div className="flex items-baseline gap-2">
@@ -152,9 +152,9 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-card border border-border rounded p-5 shadow-xs flex items-center justify-between">
+        <div className="tone-card tone-surface rounded-md p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+            <p className="text-xs font-semibold text-muted-foreground mb-1">
               System Health
             </p>
             <div className="text-xl font-bold text-success flex items-center gap-1.5">
@@ -169,7 +169,7 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-card border border-border rounded shadow-xs overflow-hidden">
+        <div className="tone-card tone-surface rounded-md overflow-hidden">
           <div className="p-5 border-b border-border flex items-center justify-between">
             <h2 className="font-bold text-base">Apps & Games</h2>
             <Link
@@ -222,7 +222,7 @@ export default function AdminDashboardPage() {
           )}
         </div>
 
-        <div className="bg-card border border-border rounded shadow-xs overflow-hidden">
+        <div className="tone-card tone-surface rounded-md overflow-hidden">
           <div className="p-5 border-b border-border flex items-center justify-between">
             <h2 className="font-bold text-base">Pages CMS</h2>
             <Link
@@ -267,7 +267,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded shadow-xs overflow-hidden">
+      <div className="tone-card tone-surface rounded-md overflow-hidden">
         <div className="p-5 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h2 className="font-bold text-base">Recent Inquiries</h2>

@@ -85,7 +85,7 @@ export function ImageUploadField({
   return (
     <div className={cn("space-y-2", className)}>
       {label && (
-        <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <label className="block text-xs font-semibold text-muted-foreground">
           {label} {required && <span className="text-destructive">*</span>}
         </label>
       )}
@@ -114,7 +114,7 @@ export function ImageUploadField({
               onChange(e.target.value);
               setPreviewError(false);
             }}
-            className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground outline-none focus:outline-none focus:ring-0 focus:border-input transition-all placeholder:text-muted-foreground/50"
+            className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground outline-none focus:outline-none focus:ring-0 transition-all placeholder:text-muted-foreground/50"
           />
         </div>
 

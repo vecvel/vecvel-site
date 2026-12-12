@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AppSidebar } from "@/components/common/app-sidebar";
+import { useCanvasScrollReset } from "@/components/common/use-canvas-scroll-reset";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { APP_NAME } from "@/data/constants";
 import type { CatalogCounts } from "@/lib/dynamic-data";
@@ -18,29 +19,7 @@ export function AppLayout({
   const [isMounted, setIsMounted] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
 
-  // From md up the canvas is its own scroll area. Next.js would scroll it only
-  // as far as the new page's first element, hiding the top padding, so jump
-  // to the top as soon as a link to another page is followed. The new page
-  // then starts in view and Next.js leaves the scroll alone.
-  useEffect(() => {
-    const toTop = () => mainRef.current?.scrollTo(0, 0);
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element | null)?.closest("a");
-      if (!link || link.target === "_blank" || event.defaultPrevented) return;
-      const url = new URL(link.href, window.location.href);
-      if (
-        url.origin === window.location.origin &&
-        url.pathname !== window.location.pathname
-      )
-        toTop();
-    };
-    document.addEventListener("click", onClick, true);
-    window.addEventListener("popstate", toTop);
-    return () => {
-      document.removeEventListener("click", onClick, true);
-      window.removeEventListener("popstate", toTop);
-    };
-  }, []);
+  useCanvasScrollReset(mainRef);
 
   useEffect(() => {
     if (!isMounted) {

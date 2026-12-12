@@ -23,7 +23,7 @@ export function TableSearchBar({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full pl-9 pr-8 py-2 text-sm border border-input rounded bg-card text-foreground focus:outline-none focus:ring-0 focus:border-input transition-all placeholder:text-muted-foreground/70 shadow-xs"
+        className="w-full pl-9 pr-8 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0 transition-all placeholder:text-muted-foreground/70"
       />
       {value && (
         <button

@@ -65,7 +65,7 @@ export default function SecuritySettingsPage() {
         </p>
       </div>
 
-      <div className="bg-card border border-border rounded p-6 shadow-xs space-y-4">
+      <div className="tone-card tone-surface rounded-md p-6 space-y-4">
         <div className="flex items-center gap-2.5 pb-3 border-b border-border">
           <div className="p-2 rounded bg-success/10 text-success">
             <HiOutlineShieldCheck className="h-5 w-5" />
@@ -113,7 +113,7 @@ export default function SecuritySettingsPage() {
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded p-6 shadow-xs space-y-4">
+      <div className="tone-card tone-surface rounded-md p-6 space-y-4">
         <div className="flex items-center gap-2.5 pb-3 border-b border-border">
           <div className="p-2 rounded bg-primary/10 text-primary">
             <HiOutlineServerStack className="h-5 w-5" />
@@ -146,7 +146,7 @@ export default function SecuritySettingsPage() {
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded p-6 shadow-xs space-y-5">
+      <div className="tone-card tone-surface rounded-md p-6 space-y-5">
         <div className="flex items-center gap-2.5 pb-3 border-b border-border">
           <div className="p-2 rounded bg-primary/10 text-primary">
             <HiOutlineLockClosed className="h-5 w-5" />
@@ -161,7 +161,7 @@ export default function SecuritySettingsPage() {
 
         <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+            <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
               Current Password
             </label>
             <input
@@ -169,13 +169,13 @@ export default function SecuritySettingsPage() {
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+              className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
               placeholder="••••••••••••"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+            <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
               New Password (min 8 characters)
             </label>
             <input
@@ -183,13 +183,13 @@ export default function SecuritySettingsPage() {
               required
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+              className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
               placeholder="••••••••••••"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+            <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
               Confirm New Password
             </label>
             <input
@@ -197,7 +197,7 @@ export default function SecuritySettingsPage() {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+              className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
               placeholder="••••••••••••"
             />
           </div>

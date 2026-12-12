@@ -243,7 +243,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-5">
+          <div className="tone-card tone-surface rounded-md p-6 space-y-5">
             <div className="border-b border-border/50 pb-3">
               <h2 className="text-base font-bold text-foreground">
                 Basic Information
@@ -255,7 +255,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                   Title *
                 </label>
                 <input
@@ -266,13 +266,13 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                   onChange={(e) =>
                     setFormData({ ...formData, title: e.target.value })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                  className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <label className="block text-xs font-semibold text-muted-foreground">
                     Clean Slug *
                   </label>
                   <button
@@ -296,7 +296,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                         .replace(/[^a-z0-9-]/g, ""),
                     })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                  className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                 />
                 <p className="text-[11px] text-muted-foreground mt-1">
                   Public page:{" "}
@@ -306,7 +306,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                   Category *
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -343,7 +343,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Short Description *
               </label>
               <textarea
@@ -354,12 +354,12 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                 onChange={(e) =>
                   setFormData({ ...formData, description: e.target.value })
                 }
-                className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Long / Detailed Description
               </label>
               <RichTextEditor
@@ -373,7 +373,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
           </div>
 
-          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-5">
+          <div className="tone-card tone-surface rounded-md p-6 space-y-5">
             <div className="border-b border-border/50 pb-3">
               <h2 className="text-base font-bold text-foreground">
                 Availability
@@ -441,7 +441,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                             onChange={(e) =>
                               setPlatformField(key, "url", e.target.value)
                             }
-                            className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                            className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                           />
                         </div>
                         {key !== "web" && (
@@ -468,7 +468,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                                   e.target.value,
                                 )
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                              className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                             />
                           </div>
                         )}
@@ -492,7 +492,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                                   e.target.value,
                                 )
                               }
-                              className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                              className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                             />
                           </div>
                         )}
@@ -508,7 +508,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
           </div>
 
-          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-5">
+          <div className="tone-card tone-surface rounded-md p-6 space-y-5">
             <div className="border-b border-border/50 pb-3">
               <h2 className="text-base font-bold text-foreground">GitHub</h2>
               <p className="text-xs text-muted-foreground">
@@ -535,7 +535,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                       github: { ...formData.github, sourceUrl: e.target.value },
                     })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                  className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                 />
               </div>
               <div>
@@ -559,13 +559,13 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                       },
                     })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                  className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                 />
               </div>
             </div>
           </div>
 
-          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-4">
+          <div className="tone-card tone-surface rounded-md p-6 space-y-4">
             <div className="border-b border-border/50 pb-3">
               <h2 className="text-base font-bold text-foreground">
                 Card colour
@@ -603,7 +603,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                 onChange={(e) =>
                   setFormData({ ...formData, toneOverride: e.target.value })
                 }
-                className="h-9 w-12 cursor-pointer rounded-sm border border-input bg-background p-0.5"
+                className="h-9 w-12 cursor-pointer rounded-sm bg-surface-field p-0.5"
               />
               {formData.toneOverride ? (
                 <button
@@ -617,7 +617,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
           </div>
 
-          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-5">
+          <div className="tone-card tone-surface rounded-md p-6 space-y-5">
             <div className="border-b border-border/50 pb-3">
               <h2 className="text-base font-bold text-foreground">
                 Legal & Support Documentation
@@ -629,7 +629,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Support Email
               </label>
               <div className="relative">
@@ -641,55 +641,53 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                   onChange={(e) =>
                     setFormData({ ...formData, supportEmail: e.target.value })
                   }
-                  className="w-full pl-9 pr-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                  className="w-full pl-9 pr-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <label className="block text-xs font-semibold text-muted-foreground">
                   Custom Privacy Policy
                 </label>
                 <span className="text-[11px] text-muted-foreground">
                   Overrides generic site privacy policy
                 </span>
               </div>
-              <textarea
-                rows={5}
-                placeholder="Enter custom privacy policy text or leave blank to inherit site default..."
+              <RichTextEditor
                 value={formData.privacyPolicy}
-                onChange={(e) =>
-                  setFormData({ ...formData, privacyPolicy: e.target.value })
+                onChange={(val) =>
+                  setFormData({ ...formData, privacyPolicy: val })
                 }
-                className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                placeholder="Write a custom privacy policy, or leave blank to use the standard one..."
+                minHeight={220}
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <label className="block text-xs font-semibold text-muted-foreground">
                   Custom Terms of Service
                 </label>
                 <span className="text-[11px] text-muted-foreground">
                   Overrides generic site terms of service
                 </span>
               </div>
-              <textarea
-                rows={5}
-                placeholder="Enter custom terms of service text or leave blank to inherit site default..."
+              <RichTextEditor
                 value={formData.termsOfService}
-                onChange={(e) =>
-                  setFormData({ ...formData, termsOfService: e.target.value })
+                onChange={(val) =>
+                  setFormData({ ...formData, termsOfService: val })
                 }
-                className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
+                placeholder="Write a custom terms of service, or leave blank to use the standard one..."
+                minHeight={220}
               />
             </div>
           </div>
         </div>
 
         <div className="space-y-6">
-          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-5">
+          <div className="tone-card tone-surface rounded-md p-6 space-y-5">
             <div className="border-b border-border/50 pb-3">
               <h2 className="text-base font-bold text-foreground">
                 Promotion & Status
@@ -717,7 +715,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                         : "text-muted-foreground",
                     )}
                   />
-                  <span className="text-xs font-bold uppercase tracking-wider text-foreground">
+                  <span className="text-xs font-bold text-foreground">
                     Featured on Home
                   </span>
                 </div>
@@ -755,7 +753,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
 
             <div className="flex items-center justify-between p-3.5 rounded border border-border bg-background">
               <div>
-                <span className="block text-xs font-bold uppercase tracking-wider text-foreground">
+                <span className="block text-xs font-bold text-foreground">
                   Published / Live
                 </span>
                 <span className="text-[11px] text-muted-foreground">
@@ -782,7 +780,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Catalog Sort Order
               </label>
               <input
@@ -794,7 +792,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                     sortOrder: Number(e.target.value) || 0,
                   })
                 }
-                className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
               />
               <p className="text-[11px] text-muted-foreground mt-1">
                 Lower numbers appear first in lists and homepage (0, 1, 2...).
@@ -802,7 +800,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
           </div>
 
-          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-5">
+          <div className="tone-card tone-surface rounded-md p-6 space-y-5">
             <div className="border-b border-border/50 pb-3">
               <h2 className="text-base font-bold text-foreground">
                 Icon & Metadata
@@ -823,7 +821,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                   Version
                 </label>
                 <input
@@ -833,12 +831,12 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                   onChange={(e) =>
                     setFormData({ ...formData, version: e.target.value })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground outline-none focus:outline-none focus:ring-0 focus:border-input transition-all"
+                  className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground outline-none focus:outline-none focus:ring-0 transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                   Release Mode
                 </label>
                 <select
@@ -849,7 +847,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                       versionMode: e.target.value as "public" | "beta",
                     })
                   }
-                  className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground outline-none focus:outline-none focus:ring-0 focus:border-input transition-all"
+                  className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground outline-none focus:outline-none focus:ring-0 transition-all"
                 >
                   <option value="public">Public</option>
                   <option value="beta">Beta</option>
@@ -858,7 +856,7 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Button Text
               </label>
               <input
@@ -868,12 +866,12 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                 onChange={(e) =>
                   setFormData({ ...formData, buttonText: e.target.value })
                 }
-                className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Operating System
               </label>
               <input
@@ -883,12 +881,12 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                 onChange={(e) =>
                   setFormData({ ...formData, operatingSystem: e.target.value })
                 }
-                className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Application Category
               </label>
               <input
@@ -901,12 +899,12 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                     applicationCategory: e.target.value,
                   })
                 }
-                className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                className="w-full px-3.5 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
               />
             </div>
           </div>
 
-          <div className="rounded border border-border bg-card p-4 shadow-xs flex items-center justify-between gap-3">
+          <div className="tone-card tone-surface rounded-md p-4 flex items-center justify-between gap-3">
             <Link
               href={`${ADMIN_BASE_PATH}/apps`}
               className="text-xs font-medium text-muted-foreground hover:text-foreground"

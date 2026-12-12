@@ -337,7 +337,7 @@ export default function SiteSettingsAdminPage() {
     const fields = SETTING_FIELDS.filter((f) => f.category === category);
 
     return (
-      <div className="bg-card border border-border rounded p-6 shadow-xs space-y-4">
+      <div className="tone-card tone-surface rounded-md p-6 space-y-4">
         <div className="flex items-center gap-2.5 pb-3 border-b border-border">
           <div className="p-2 rounded bg-primary/10 text-primary">{icon}</div>
           <h2 className="font-bold text-base">{title}</h2>
@@ -349,7 +349,7 @@ export default function SiteSettingsAdminPage() {
               key={field.key}
               className={field.type === "textarea" ? "md:col-span-2" : ""}
             >
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 {field.label}
               </label>
               {field.type === "textarea" ? (
@@ -362,7 +362,7 @@ export default function SiteSettingsAdminPage() {
                       [field.key]: e.target.value,
                     }))
                   }
-                  className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+                  className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
                 />
               ) : (
                 <input
@@ -374,7 +374,7 @@ export default function SiteSettingsAdminPage() {
                       [field.key]: e.target.value,
                     }))
                   }
-                  className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+                  className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
                 />
               )}
             </div>
@@ -408,7 +408,7 @@ export default function SiteSettingsAdminPage() {
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
-        <div className="bg-card border border-border rounded p-6 shadow-xs space-y-5">
+        <div className="tone-card tone-surface rounded-md p-6 space-y-5">
           <div className="flex flex-col gap-3 pb-3 border-b border-border">
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded bg-primary/10 text-primary">
@@ -451,7 +451,7 @@ export default function SiteSettingsAdminPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Google Client ID
               </label>
               <input
@@ -464,7 +464,7 @@ export default function SiteSettingsAdminPage() {
                     GOOGLE_CLIENT_ID: e.target.value,
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+                className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
               />
               <p className="text-[11px] text-muted-foreground mt-1">
                 From Google Cloud Console OAuth 2.0 Credentials
@@ -472,7 +472,7 @@ export default function SiteSettingsAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Google Client Secret
               </label>
               <input
@@ -485,7 +485,7 @@ export default function SiteSettingsAdminPage() {
                     GOOGLE_CLIENT_SECRET: e.target.value,
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+                className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
               />
               <p className="text-[11px] text-muted-foreground mt-1">
                 OAuth Client Secret (kept securely in site settings)
@@ -493,7 +493,7 @@ export default function SiteSettingsAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Authorized Redirect URI
               </label>
               <input
@@ -506,7 +506,7 @@ export default function SiteSettingsAdminPage() {
                     GOOGLE_REDIRECT_URI: e.target.value,
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+                className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
               />
               <p className="text-[11px] text-muted-foreground mt-1">
                 Must match the Authorized Redirect URI entered in Google Cloud
@@ -514,7 +514,7 @@ export default function SiteSettingsAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                 Drive Folder ID (Optional)
               </label>
               <input
@@ -527,7 +527,7 @@ export default function SiteSettingsAdminPage() {
                     GOOGLE_DRIVE_FOLDER_ID: e.target.value,
                   }))
                 }
-                className="w-full px-3 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-0 focus:border-input"
+                className="w-full px-3 py-2 text-sm rounded-sm bg-surface-field text-foreground focus:outline-none focus:ring-0"
               />
               <p className="text-[11px] text-muted-foreground mt-1">
                 Leave empty to auto-create and manage "vecvel-storage" in your
@@ -579,7 +579,7 @@ export default function SiteSettingsAdminPage() {
           </div>
 
           <div className="border-t border-border/60 pt-4 mt-4 space-y-2">
-            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            <div className="text-xs font-semibold text-muted-foreground">
               Test Upload Functionality
             </div>
             <p className="text-xs text-muted-foreground">
@@ -638,7 +638,7 @@ export default function SiteSettingsAdminPage() {
 
       {isGuideOpen && (
         <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-card border border-border rounded p-6 max-w-lg w-full shadow-xl space-y-4">
+          <div className="tone-card tone-surface rounded-md p-6 max-w-lg w-full shadow-xl space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-base font-bold text-foreground">
                 Google Cloud Drive Setup Guide
