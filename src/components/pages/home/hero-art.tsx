@@ -1,17 +1,20 @@
 // Home hero illustration: a fan of frosted app tiles bursting out from behind
 // a device that shows the Vecvel mountain, in graphite and silver with
-// airbrushed shadows and film grain. Pure SVG, no images. The hero fades it
-// out towards every edge, so it reads as background and never ends in a cut.
+// airbrushed shadows and film grain. Pure SVG, no images. The whole drawing
+// fits inside its frame, and the grain sits on the shapes only, so nothing
+// ends in a hard edge.
 
 type Glyph = "circle" | "bars" | "wave" | "grid" | "dot";
 
-const TILES: { angle: number; glyph: Glyph }[] = [
-  { angle: -62, glyph: "circle" },
-  { angle: -44, glyph: "bars" },
-  { angle: -26, glyph: "wave" },
-  { angle: 18, glyph: "grid" },
-  { angle: 38, glyph: "dot" },
-  { angle: 58, glyph: "bars" },
+// Outer tiles are fainter, so the fan fades out towards its edges instead of
+// ending in a cut.
+const TILES: { angle: number; glyph: Glyph; opacity: number }[] = [
+  { angle: -62, glyph: "circle", opacity: 0.32 },
+  { angle: -44, glyph: "bars", opacity: 0.5 },
+  { angle: -26, glyph: "wave", opacity: 0.75 },
+  { angle: 18, glyph: "grid", opacity: 0.75 },
+  { angle: 38, glyph: "dot", opacity: 0.5 },
+  { angle: 58, glyph: "bars", opacity: 0.32 },
 ];
 
 const RAYS = [
@@ -67,8 +70,8 @@ function TileGlyph({ glyph }: { glyph: Glyph }) {
 export function HeroArt({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 -30 580 440"
-      preserveAspectRatio="xMidYMid slice"
+      viewBox="0 -60 580 430"
+      preserveAspectRatio="xMidYMid meet"
       className={className}
       aria-hidden="true"
       focusable="false"
@@ -97,18 +100,38 @@ export function HeroArt({ className }: { className?: string }) {
         <filter id="hero-softer" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="5" />
         </filter>
-        <filter id="hero-grain">
+        <filter
+          id="hero-grain"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="-60"
+          width="580"
+          height="430"
+        >
           <feTurbulence
             type="fractalNoise"
             baseFrequency=".85"
             numOctaves="3"
             stitchTiles="stitch"
+            result="noise"
           />
-          <feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0" />
+          <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
+          <feComponentTransfer in="mono" result="soft">
+            <feFuncR type="linear" slope=".45" intercept=".275" />
+            <feFuncG type="linear" slope=".45" intercept=".275" />
+            <feFuncB type="linear" slope=".45" intercept=".275" />
+          </feComponentTransfer>
+          <feBlend
+            in="soft"
+            in2="SourceGraphic"
+            mode="overlay"
+            result="grainy"
+          />
+          <feComposite in="grainy" in2="SourceGraphic" operator="in" />
         </filter>
       </defs>
 
-      <g>
+      <g filter="url(#hero-grain)">
         <circle cx="300" cy="185" r="200" fill="url(#hero-glow)" />
 
         <g transform="translate(300 185)">
@@ -130,6 +153,7 @@ export function HeroArt({ className }: { className?: string }) {
             <g
               key={tile.angle}
               transform={`rotate(${tile.angle}) translate(-48 -270)`}
+              opacity={tile.opacity}
             >
               <rect
                 x={4}
@@ -226,16 +250,6 @@ export function HeroArt({ className }: { className?: string }) {
           fill="none"
           stroke="#e9ecf0"
           strokeOpacity=".5"
-        />
-
-        <rect
-          x="-40"
-          y="-80"
-          width="640"
-          height="500"
-          filter="url(#hero-grain)"
-          opacity=".35"
-          style={{ mixBlendMode: "overlay" }}
         />
       </g>
     </svg>

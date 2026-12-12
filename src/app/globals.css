@@ -528,15 +528,18 @@ input[type="time"]::-webkit-datetime-edit-text {
   background-blend-mode: overlay, normal, normal;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 70%),
-    0 12px 32px -10px rgb(20 22 26 / 24%),
-    0 2px 6px -2px rgb(20 22 26 / 10%);
+    0 0 0 0.5px rgb(20 22 26 / 4%),
+    0 2px 4px rgb(20 22 26 / 3%),
+    0 8px 16px rgb(20 22 26 / 4%),
+    0 18px 40px rgb(20 22 26 / 7%);
 }
 
 .dark .menu-surface {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 7%),
-    0 14px 36px -10px rgb(0 0 0 / 60%),
-    0 2px 6px -2px rgb(0 0 0 / 40%);
+    0 2px 4px rgb(0 0 0 / 16%),
+    0 8px 18px rgb(0 0 0 / 18%),
+    0 18px 44px rgb(0 0 0 / 24%);
 }
 
 /* Plain cards: the same frost in a very pale graphite, with the theme's text
@@ -608,15 +611,44 @@ input[type="time"]::-webkit-datetime-edit-text {
   background: rgb(255 255 255 / 82%);
   box-shadow:
     inset 0 0.5px 0 rgb(255 255 255 / 95%),
-    0 1px 2px rgb(20 22 26 / 8%),
-    0 6px 16px -6px rgb(20 22 26 / 16%);
+    0 0 0 0.5px rgb(20 22 26 / 3%),
+    0 1px 2px rgb(20 22 26 / 2.5%),
+    0 3px 6px rgb(20 22 26 / 2.5%),
+    0 6px 14px rgb(20 22 26 / 3%),
+    0 12px 28px rgb(20 22 26 / 3%);
 }
 
 .dark .ios-pill {
   background: rgb(255 255 255 / 9%);
   box-shadow:
-    inset 0 0.5px 0 rgb(255 255 255 / 12%),
-    0 1px 2px rgb(0 0 0 / 40%);
+    inset 0 0.5px 0 rgb(255 255 255 / 10%),
+    0 1px 2px rgb(0 0 0 / 12%),
+    0 4px 10px rgb(0 0 0 / 12%),
+    0 10px 24px rgb(0 0 0 / 10%);
+}
+
+/* Colours for illustrations drawn straight onto light panels: frosted white
+   tiles with graphite glyphs, reversed for dark. */
+.art-tone {
+  --art-tile-a: #ffffff;
+  --art-tile-b: #c9cdd3;
+  --art-glyph-a: #575b63;
+  --art-glyph-b: #1b1c1f;
+  --art-glow: #ffffff;
+  --art-shadow: #1b1c1f;
+  --art-line: rgb(27 28 31 / 14%);
+  --art-line-strong: rgb(27 28 31 / 28%);
+}
+
+.dark .art-tone {
+  --art-tile-a: #3a3c42;
+  --art-tile-b: #1b1c1f;
+  --art-glyph-a: #c9ccd2;
+  --art-glyph-b: #8d929a;
+  --art-glow: #2a2c31;
+  --art-shadow: #000000;
+  --art-line: rgb(255 255 255 / 12%);
+  --art-line-strong: rgb(255 255 255 / 30%);
 }
 
 /* Loading screen bar: a short segment sliding across its track. */

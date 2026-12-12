@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  ArrowRight,
-  Check,
-  Gamepad2,
-  LayoutGrid,
-  Smartphone,
-} from "lucide-react";
+import { ArrowRight, Check, Gamepad2, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AppGrid } from "@/components/apps/app-card";
@@ -17,6 +11,7 @@ import type { CatalogCounts } from "@/lib/dynamic-data";
 import { PLATFORM_LIST, PLATFORMS, type PlatformKey } from "@/lib/platforms";
 import { toneStyle } from "@/lib/tone";
 import { CATEGORY_LABEL, type Item, listPath } from "@/types/apps";
+import { EveryoneArt } from "./everyone-art";
 import { HeroArt } from "./hero-art";
 
 interface HomeProps {
@@ -89,7 +84,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
     <div className="space-y-12 pb-12 animate-fade-in">
       <section>
         <div className="tone-card hero-tone w-full rounded-md p-7 sm:p-12 flex flex-col justify-between lg:min-h-[26rem]">
-          <HeroArt className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[60%] [mask-image:radial-gradient(closest-side_at_56%_50%,black_50%,transparent_100%)] lg:block" />
+          <HeroArt className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[62%] lg:block" />
           <div className="relative space-y-6 lg:max-w-[52%]">
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.08] text-balance">
@@ -228,16 +223,12 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
               ))}
             </ul>
           </div>
-          <div className="relative">
-            <div className="tone-card hero-tone rounded-md">
-              <div className="p-8 pb-0">
-                <Smartphone className="mx-auto h-12 w-12" />
-              </div>
-              <div className="p-6 text-center space-y-2">
-                <p className="tone-sub text-xs font-medium">{promoTag}</p>
-                <h3 className="text-xl font-bold">{promoTitle}</h3>
-                <p className="tone-sub text-sm">{promoDescription}</p>
-              </div>
+          <div className="art-tone text-center">
+            <EveryoneArt className="mx-auto h-auto w-full max-w-lg" />
+            <div className="mt-2 space-y-2">
+              <p className="tone-sub text-xs font-medium">{promoTag}</p>
+              <h3 className="text-xl font-bold">{promoTitle}</h3>
+              <p className="tone-sub text-sm">{promoDescription}</p>
             </div>
           </div>
         </div>
