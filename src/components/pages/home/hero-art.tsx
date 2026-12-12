@@ -105,13 +105,13 @@ export function HeroArt({
     >
       <defs>
         <linearGradient id="hero-tile" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f3f1ed" stopOpacity=".95" />
-          <stop offset=".55" stopColor="#cbc9c5" stopOpacity=".55" />
-          <stop offset="1" stopColor="#969490" stopOpacity="0" />
+          <stop offset="0" stopColor="#f1f1f0" stopOpacity=".95" />
+          <stop offset=".55" stopColor="#c9c9c8" stopOpacity=".55" />
+          <stop offset="1" stopColor="#949493" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="hero-glyph" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#64625e" />
-          <stop offset="1" stopColor="#312f2b" />
+          <stop offset="0" stopColor="#626261" />
+          <stop offset="1" stopColor="#2f2f2e" />
         </linearGradient>
         <linearGradient id="hero-ray" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff" stopOpacity=".5" />
@@ -122,8 +122,8 @@ export function HeroArt({
           <stop offset=".7" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <radialGradient id="hero-glow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#efede9" stopOpacity=".45" />
-          <stop offset="1" stopColor="#efede9" stopOpacity="0" />
+          <stop offset="0" stopColor="#ededec" stopOpacity=".45" />
+          <stop offset="1" stopColor="#ededec" stopOpacity="0" />
         </radialGradient>
         <filter id="hero-soft" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="18" />
@@ -237,7 +237,7 @@ export function HeroArt({
                   x={-shard.size / 2}
                   y={-shard.size / 2}
                   size={shard.size}
-                  fill="#efede9"
+                  fill="#ededec"
                 />
               </g>
             );
@@ -254,7 +254,7 @@ export function HeroArt({
             opacity=".22"
             filter="url(#hero-soft)"
           />
-          <rect width={128} height={196} rx={30} fill="#f7f5f1" />
+          <rect width={128} height={196} rx={30} fill="#f5f5f4" />
           <rect
             x={10}
             y={10}
@@ -263,15 +263,15 @@ export function HeroArt({
             rx={22}
             fill="url(#hero-glyph)"
           />
-          <circle cx={64} cy={80} r={30} fill="#f7f5f1" />
-          <path d="M47 92 58 71l6 10.5 4.6-7.5L81 92z" fill="#23211d" />
+          <circle cx={64} cy={80} r={30} fill="#f5f5f4" />
+          <path d="M47 92 58 71l6 10.5 4.6-7.5L81 92z" fill="#212120" />
           <rect
             x={30}
             y={128}
             width={68}
             height={8}
             rx={4}
-            fill="#f7f5f1"
+            fill="#f5f5f4"
             opacity=".85"
           />
           <rect
@@ -280,7 +280,7 @@ export function HeroArt({
             width={48}
             height={6}
             rx={3}
-            fill="#f7f5f1"
+            fill="#f5f5f4"
             opacity=".45"
           />
           <rect
@@ -293,14 +293,14 @@ export function HeroArt({
           />
         </g>
 
-        <circle cx="214" cy="74" r="7" fill="#efede9" opacity=".85" />
-        <circle cx="446" cy="264" r="4" fill="#efede9" opacity=".6" />
+        <circle cx="214" cy="74" r="7" fill="#ededec" opacity=".85" />
+        <circle cx="446" cy="264" r="4" fill="#ededec" opacity=".6" />
         <circle
           cx="430"
           cy="88"
           r="10"
           fill="none"
-          stroke="#efede9"
+          stroke="#ededec"
           strokeOpacity=".5"
         />
       </g>

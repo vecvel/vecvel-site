@@ -12,102 +12,102 @@
    Every text pair here is at least 4.5:1 on the backgrounds it sits on. */
 :root {
   --radius: 0.625rem;
-  --background: #fcfbf8;
-  --foreground: #201e1a;
+  --background: #fbfbfa;
+  --foreground: #1e1e1d;
   --card: #ffffff;
-  --card-foreground: #201e1a;
+  --card-foreground: #1e1e1d;
   --popover: #ffffff;
-  --popover-foreground: #201e1a;
-  --primary: #201e1a;
-  --primary-foreground: #fcfbf8;
-  --secondary: #f5f3ef;
-  --secondary-foreground: #201e1a;
-  --muted: #f5f3ef;
-  --muted-foreground: #65635f;
-  --accent: #f5f3ef;
-  --accent-foreground: #201e1a;
+  --popover-foreground: #1e1e1d;
+  --primary: #1e1e1d;
+  --primary-foreground: #fbfbfa;
+  --secondary: #f3f3f2;
+  --secondary-foreground: #1e1e1d;
+  --muted: #f3f3f2;
+  --muted-foreground: #636362;
+  --accent: #f3f3f2;
+  --accent-foreground: #1e1e1d;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: #eae8e4;
-  --input: #eae8e4;
-  --ring: #acaaa6;
+  --border: #e8e8e7;
+  --input: #e8e8e7;
+  --ring: #aaaaa9;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: #f1efeb;
-  --sidebar-foreground: #24221e;
-  --sidebar-primary: #201e1a;
-  --sidebar-primary-foreground: #fcfbf8;
-  --sidebar-accent: #e7e5e1;
-  --sidebar-accent-foreground: #24221e;
+  --sidebar: #efefee;
+  --sidebar-foreground: #222221;
+  --sidebar-primary: #1e1e1d;
+  --sidebar-primary-foreground: #fbfbfa;
+  --sidebar-accent: #e5e5e4;
+  --sidebar-accent-foreground: #222221;
   --sidebar-border: transparent;
-  --sidebar-ring: #acaaa6;
+  --sidebar-ring: #aaaaa9;
 
   --success: hsl(150 60% 45%);
   --warning: hsl(38 92% 55%);
   --info: hsl(210 90% 55%);
 
   /* Shade layers: canvas -> surface (cards, tiles) -> field (controls on a surface) */
-  --surface: #f5f3ef;
+  --surface: #f3f3f2;
   --surface-field: #ffffff;
 
   /* Frame behind the content: sidebar, header and mobile menu */
-  --frame-top: #f8f6f2;
-  --frame-bottom: #e8e6e2;
+  --frame-top: #f6f6f5;
+  --frame-bottom: #e6e6e5;
   --frame-sheen: rgb(255 255 255 / 70%);
 
   /* Theme colour for the browser bar, kept equal to --frame-top */
-  --theme-color: #f8f6f2;
+  --theme-color: #f6f6f5;
 }
 
 .dark {
-  --background: #100e0a;
-  --foreground: #f6f4f0;
-  --card: #1c1a16;
-  --card-foreground: #f6f4f0;
-  --popover: #1c1a16;
-  --popover-foreground: #f6f4f0;
-  --primary: #f6f4f0;
-  --primary-foreground: #191713;
-  --secondary: #24221e;
-  --secondary-foreground: #f6f4f0;
-  --muted: #24221e;
-  --muted-foreground: #a6a4a0;
-  --accent: #24221e;
-  --accent-foreground: #f6f4f0;
+  --background: #0e0e0d;
+  --foreground: #f4f4f3;
+  --card: #1a1a19;
+  --card-foreground: #f4f4f3;
+  --popover: #1a1a19;
+  --popover-foreground: #f4f4f3;
+  --primary: #f4f4f3;
+  --primary-foreground: #171716;
+  --secondary: #222221;
+  --secondary-foreground: #f4f4f3;
+  --muted: #222221;
+  --muted-foreground: #a4a4a3;
+  --accent: #222221;
+  --accent-foreground: #f4f4f3;
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: hsl(0 0% 100%);
   --border: rgb(255 255 255 / 9%);
   --input: rgb(255 255 255 / 13%);
-  --ring: #63615d;
+  --ring: #616160;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #201e1a;
-  --sidebar-foreground: #f6f4f0;
-  --sidebar-primary: #f6f4f0;
-  --sidebar-primary-foreground: #191713;
-  --sidebar-accent: #32302c;
-  --sidebar-accent-foreground: #f6f4f0;
+  --sidebar: #1e1e1d;
+  --sidebar-foreground: #f4f4f3;
+  --sidebar-primary: #f4f4f3;
+  --sidebar-primary-foreground: #171716;
+  --sidebar-accent: #30302f;
+  --sidebar-accent-foreground: #f4f4f3;
   --sidebar-border: transparent;
-  --sidebar-ring: #63615d;
+  --sidebar-ring: #616160;
 
   --success: hsl(150 60% 45%);
   --warning: hsl(38 92% 55%);
   --info: hsl(210 90% 55%);
 
-  --surface: #1d1b17;
-  --surface-field: #282622;
+  --surface: #1b1b1a;
+  --surface-field: #262625;
 
-  --frame-top: #282622;
-  --frame-bottom: #181612;
+  --frame-top: #262625;
+  --frame-bottom: #161615;
   --frame-sheen: rgb(255 255 255 / 6%);
 
-  --theme-color: #282622;
+  --theme-color: #262625;
 }
 
 @theme {
@@ -541,8 +541,8 @@ input[type="time"]::-webkit-datetime-edit-text {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 80%),
     inset 0 0 0 0.5px rgb(255 255 255 / 50%),
-    0 0 0 0.5px rgb(26 24 20 / 6%),
-    0 10px 30px rgb(26 24 20 / 8%);
+    0 0 0 0.5px rgb(24 24 23 / 6%),
+    0 10px 30px rgb(24 24 23 / 8%);
 }
 
 .dark .menu-surface {
@@ -556,28 +556,28 @@ input[type="time"]::-webkit-datetime-edit-text {
 /* Plain cards: the same frost in a very pale graphite, with the theme's text
    colours, so cards without their own colour match the rest. */
 .tone-surface {
-  --tone-top-l: #fbf9f5;
-  --tone-bottom-l: #f1efeb;
-  --tone-ink-l: #201e1a;
-  --tone-sub-l: #65635f;
-  --tone-top-d: #23211d;
-  --tone-bottom-d: #1a1814;
-  --tone-ink-d: #f6f4f0;
-  --tone-sub-d: #aba9a5;
+  --tone-top-l: #f9f9f8;
+  --tone-bottom-l: #efefee;
+  --tone-ink-l: #1e1e1d;
+  --tone-sub-l: #636362;
+  --tone-top-d: #212120;
+  --tone-bottom-d: #181817;
+  --tone-ink-d: #f4f4f3;
+  --tone-sub-d: #a9a9a8;
 }
 
 /* Graphite hero: the home hero and every page's title block. Deep graphite
    in both themes, close to the black of the logo, with a soft light in the
    top right and heavier grain. Drawn by .tone-card. */
 .hero-tone {
-  --tone-top-l: #403e3a;
-  --tone-bottom-l: #1b1915;
-  --tone-ink-l: #f9f7f3;
-  --tone-sub-l: #ceccc8;
-  --tone-top-d: #33312d;
-  --tone-bottom-d: #15130f;
-  --tone-ink-d: #f9f7f3;
-  --tone-sub-d: #bdbbb7;
+  --tone-top-l: #3e3e3d;
+  --tone-bottom-l: #191918;
+  --tone-ink-l: #f7f7f6;
+  --tone-sub-l: #cccccb;
+  --tone-top-d: #313130;
+  --tone-bottom-d: #131312;
+  --tone-ink-d: #f7f7f6;
+  --tone-sub-d: #bbbbba;
 }
 
 .tone-card.hero-tone,
@@ -599,22 +599,22 @@ input[type="time"]::-webkit-datetime-edit-text {
 /* Second voice for headings and highlights: a lighter graphite, 4.5:1 or
    more on the canvas and surfaces. */
 .text-highlight {
-  color: #6c6a66;
+  color: #6a6a69;
 }
 
 .dark .text-highlight {
-  color: #aba9a5;
+  color: #a9a9a8;
 }
 
 /* Graphite icon tile, for icons on plain cards and the canvas. */
 .accent-chip {
-  background: color-mix(in srgb, #201e1a 8%, transparent);
-  color: #201e1a;
+  background: color-mix(in srgb, #1e1e1d 8%, transparent);
+  color: #1e1e1d;
 }
 
 .dark .accent-chip {
   background: color-mix(in srgb, #ffffff 10%, transparent);
-  color: #f6f4f0;
+  color: #f4f4f3;
 }
 
 /* Selected row or segment: liquid glass. A translucent fill with a soft
@@ -627,7 +627,7 @@ input[type="time"]::-webkit-datetime-edit-text {
   backdrop-filter: blur(16px) saturate(1.6);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 90%),
-    0 2px 10px rgb(26 24 20 / 3%);
+    0 2px 10px rgb(24 24 23 / 3%);
 }
 
 .dark .ios-pill {
@@ -642,10 +642,10 @@ input[type="time"]::-webkit-datetime-edit-text {
 /* Segmented control track: a softly sunken, frosted channel with no outline.
    The selected segment inside it is an .ios-pill. */
 .glass-track {
-  background-color: rgb(26 24 20 / 4.5%);
+  background-color: rgb(24 24 23 / 4.5%);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: inset 0 1px 2px rgb(26 24 20 / 5%);
+  box-shadow: inset 0 1px 2px rgb(24 24 23 / 5%);
 }
 .dark .glass-track {
   background-color: rgb(255 255 255 / 5%);
@@ -655,8 +655,8 @@ input[type="time"]::-webkit-datetime-edit-text {
 /* Status chip: a translucent tint of its colour with a soft top highlight,
    no border and no drop shadow. Pick the colour with a chip-* class. */
 .glass-chip {
-  --chip: #74726e;
-  --chip-ink: #52504c;
+  --chip: #727271;
+  --chip-ink: #50504f;
   background:
     linear-gradient(180deg, rgb(255 255 255 / 35%), transparent),
     color-mix(in srgb, var(--chip) 13%, transparent);
@@ -672,7 +672,7 @@ input[type="time"]::-webkit-datetime-edit-text {
     color-mix(in srgb, var(--chip) 20%, transparent);
 }
 .dark .glass-chip {
-  --chip-ink: #cbc9c5;
+  --chip-ink: #c9c9c8;
   background: color-mix(in srgb, var(--chip) 18%, transparent);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
 }
@@ -705,21 +705,21 @@ input[type="time"]::-webkit-datetime-edit-text {
    tiles with graphite glyphs, reversed for dark. */
 .art-tone {
   --art-tile-a: #ffffff;
-  --art-tile-b: #d1cfcb;
-  --art-glyph-a: #5f5d59;
-  --art-glyph-b: #201e1a;
+  --art-tile-b: #cfcfce;
+  --art-glyph-a: #5d5d5c;
+  --art-glyph-b: #1e1e1d;
   --art-glow: #ffffff;
-  --art-shadow: #201e1a;
-  --art-line: rgb(32 30 26 / 14%);
-  --art-line-strong: rgb(32 30 26 / 28%);
+  --art-shadow: #1e1e1d;
+  --art-line: rgb(30 30 29 / 14%);
+  --art-line-strong: rgb(30 30 29 / 28%);
 }
 
 .dark .art-tone {
-  --art-tile-a: #403e3a;
-  --art-tile-b: #201e1a;
-  --art-glyph-a: #d0ceca;
-  --art-glyph-b: #969490;
-  --art-glow: #302e2a;
+  --art-tile-a: #3e3e3d;
+  --art-tile-b: #1e1e1d;
+  --art-glyph-a: #cececd;
+  --art-glyph-b: #949493;
+  --art-glow: #2e2e2d;
   --art-shadow: #000000;
   --art-line: rgb(255 255 255 / 12%);
   --art-line-strong: rgb(255 255 255 / 30%);
