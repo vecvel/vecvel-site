@@ -47,6 +47,10 @@ export interface AppFormData {
   longDescription: string;
   availability: Availability;
   github: GithubLinks;
+  /** #rrggbb picked in the admin, or "" to use the colour read from the icon. */
+  toneOverride: string;
+  /** What the server read from the icon: #rrggbb, "none", or "" before the first read. */
+  detectedTone?: string;
   category: "app" | "game";
   version: string;
   versionMode: "beta" | "public";
@@ -69,6 +73,8 @@ const DEFAULT_FORM: AppFormData = {
   longDescription: "",
   availability: { android: {}, ios: {} },
   github: {},
+  toneOverride: "",
+  detectedTone: "",
   category: "app",
   version: "1.0.0",
   versionMode: "public",
@@ -96,6 +102,11 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
     ...DEFAULT_FORM,
     ...initialData,
   });
+  const effectiveTone =
+    formData.toneOverride ||
+    (/^#[0-9a-f]{6}$/i.test(formData.detectedTone || "")
+      ? formData.detectedTone
+      : "");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handlePlatformToggle(key: PlatformKey) {
@@ -551,6 +562,58 @@ export function AppForm({ mode, appId, initialData }: AppFormProps) {
                   className="w-full px-3.5 py-2 text-sm border border-input rounded bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-muted-foreground/60"
                 />
               </div>
+            </div>
+          </div>
+
+          <div className="rounded border border-border bg-card p-6 shadow-xs space-y-4">
+            <div className="border-b border-border/50 pb-3">
+              <h2 className="text-base font-bold text-foreground">
+                Card colour
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                The catalog card takes its colour from the icon automatically.
+                Pick a colour only if you want a different one.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <span
+                aria-hidden
+                className="h-9 w-9 shrink-0 rounded-sm border border-border"
+                style={{ background: effectiveTone || "transparent" }}
+              />
+              <p className="min-w-0 flex-1 text-sm text-muted-foreground">
+                {formData.toneOverride
+                  ? `Custom colour ${formData.toneOverride}`
+                  : /^#[0-9a-f]{6}$/i.test(formData.detectedTone || "")
+                    ? `From the icon: ${formData.detectedTone}`
+                    : formData.detectedTone === "none"
+                      ? "The icon has no colour, so the card is neutral gray."
+                      : "Read from the icon after you save."}
+              </p>
+              <label
+                htmlFor="tone-override"
+                className="text-xs font-semibold text-foreground"
+              >
+                Pick colour
+              </label>
+              <input
+                id="tone-override"
+                type="color"
+                value={effectiveTone || "#888888"}
+                onChange={(e) =>
+                  setFormData({ ...formData, toneOverride: e.target.value })
+                }
+                className="h-9 w-12 cursor-pointer rounded-sm border border-input bg-background p-0.5"
+              />
+              {formData.toneOverride ? (
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, toneOverride: "" })}
+                  className="text-xs font-semibold text-primary"
+                >
+                  Use icon colour
+                </button>
+              ) : null}
             </div>
           </div>
 

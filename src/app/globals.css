@@ -458,3 +458,61 @@ input[type="time"]::-webkit-datetime-edit-text {
     --safe-top: env(safe-area-inset-top);
   }
 }
+
+/* Frosted tonal card: one hue per card (from the app's icon), pale tint to a
+   slightly deeper tint with same-hue ink. The frost is a sheen, fine grain and
+   a light top edge drawn with gradients; no backdrop blur. Colours come from
+   lib/tone.ts as --tone-*-l / --tone-*-d on the element. */
+.tone-card {
+  --tone-top: var(--tone-top-l);
+  --tone-bottom: var(--tone-bottom-l);
+  --tone-ink: var(--tone-ink-l);
+  --tone-sub: var(--tone-sub-l);
+  --tone-sheen: rgb(255 255 255 / 55%);
+  --tone-edge: rgb(255 255 255 / 75%);
+  --tone-grain: 0.35;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--tone-ink);
+  background: linear-gradient(135deg, var(--tone-top), var(--tone-bottom));
+  box-shadow: inset 0 1px 0 var(--tone-edge);
+}
+
+.dark .tone-card {
+  --tone-top: var(--tone-top-d);
+  --tone-bottom: var(--tone-bottom-d);
+  --tone-ink: var(--tone-ink-d);
+  --tone-sub: var(--tone-sub-d);
+  --tone-sheen: rgb(255 255 255 / 7%);
+  --tone-edge: rgb(255 255 255 / 8%);
+  --tone-grain: 0.3;
+}
+
+.tone-card::before,
+.tone-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.tone-card::before {
+  background: linear-gradient(160deg, var(--tone-sheen) 0%, transparent 55%);
+}
+
+.tone-card::after {
+  opacity: var(--tone-grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.tone-card .tone-sub {
+  color: var(--tone-sub);
+}
+
+.tone-card .tone-chip {
+  background: color-mix(in srgb, var(--tone-ink) 12%, transparent);
+  color: var(--tone-ink);
+}

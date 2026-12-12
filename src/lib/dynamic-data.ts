@@ -3,12 +3,14 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { db } from "@/db/client";
 import { appsCatalog, pagesContent, siteSettings } from "@/db/schema";
+import { readIconTone } from "@/lib/icon-tone";
 import {
   DESKTOP_KEYS,
   PLATFORM_KEYS,
   type PlatformKey,
   platformsOf,
 } from "@/lib/platforms";
+import { isHexColour } from "@/lib/tone";
 import type { AppCategory, Item } from "@/types/apps";
 
 /** Convert an apps_catalog row into the shape the public site uses. */
@@ -30,6 +32,11 @@ export function formatAppItem(row: typeof appsCatalog.$inferSelect): Item {
     platforms: platformsOf(availability),
     availability,
     github: row.github || {},
+    tone: isHexColour(row.toneOverride)
+      ? row.toneOverride
+      : isHexColour(row.tone)
+        ? row.tone
+        : null,
     isFeatured: row.isFeatured ?? false,
     sortOrder: row.sortOrder ?? 0,
     privacyPolicy: row.privacyPolicy || undefined,
@@ -52,6 +59,23 @@ const matchesPlatform = (item: Item, filter: PlatformFilter) =>
 // inside the cached functions so a failed query is never cached as empty.
 const CACHE_SECONDS = 3600;
 
+// Reads the card colour of icons that have none yet (new apps, changed icons)
+// and saves it, so each icon is read once. A failed read is retried next time.
+async function fillIconTones(rows: (typeof appsCatalog.$inferSelect)[]) {
+  const missing = rows.filter((row) => row.tone === null && row.icon);
+  await Promise.all(
+    missing.map(async (row) => {
+      const tone = await readIconTone(row.icon);
+      if (!tone) return;
+      row.tone = tone;
+      await db
+        .update(appsCatalog)
+        .set({ tone })
+        .where(eq(appsCatalog.id, row.id));
+    }),
+  );
+}
+
 const loadActiveApps = unstable_cache(
   async (): Promise<Item[]> => {
     const rows = await db
@@ -59,6 +83,7 @@ const loadActiveApps = unstable_cache(
       .from(appsCatalog)
       .where(eq(appsCatalog.isActive, true))
       .orderBy(asc(appsCatalog.sortOrder), desc(appsCatalog.createdAt));
+    await fillIconTones(rows);
     return rows.map(formatAppItem);
   },
   ["active-apps"],

@@ -86,6 +86,9 @@ export const appsCatalog = pgTable("apps_catalog", {
     .default({}),
   // GitHub source code and releases links
   github: json("github").$type<GithubLinks>().notNull().default({}),
+  // Card colour: read from the icon (hex, or "none" when it has no colour), and an admin override
+  tone: varchar("tone", { length: 7 }),
+  toneOverride: varchar("tone_override", { length: 7 }),
   category: varchar("category", { length: 50 }).notNull().default("app"), // app | game
   version: varchar("version", { length: 50 }),
   versionMode: varchar("version_mode", { length: 50 }).default("public"), // beta | public

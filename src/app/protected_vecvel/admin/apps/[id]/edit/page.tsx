@@ -36,6 +36,8 @@ export default function EditAppPage({
           longDescription: data.longDescription || "",
           availability: data.availability || {},
           github: data.github || {},
+          toneOverride: data.toneOverride || "",
+          detectedTone: data.tone || "",
           category: data.category || "app",
           version: data.version || "1.0.0",
           versionMode: data.versionMode || "public",

@@ -9,6 +9,7 @@ import {
   sanitizeAvailability,
   sanitizeGithub,
 } from "@/lib/platforms";
+import { isHexColour } from "@/lib/tone";
 
 // Fields the edit form may change. Anything else in the body is ignored.
 const EDITABLE = [
@@ -78,6 +79,19 @@ export const PUT = withAdminAuth(
       }
       if (body.github !== undefined)
         changes.github = sanitizeGithub(body.github);
+      if (body.toneOverride !== undefined)
+        changes.toneOverride = isHexColour(body.toneOverride)
+          ? body.toneOverride.toLowerCase()
+          : null;
+      // A new icon gets its card colour read again on the next cache rebuild.
+      if (typeof body.icon === "string") {
+        const [current] = await db
+          .select({ icon: appsCatalog.icon })
+          .from(appsCatalog)
+          .where(eq(appsCatalog.id, id))
+          .limit(1);
+        if (current && current.icon !== body.icon) changes.tone = null;
+      }
       if (body.availability !== undefined) {
         const availability = sanitizeAvailability(body.availability);
         const platforms = platformsOf(availability);

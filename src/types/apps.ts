@@ -22,6 +22,8 @@ export interface Item {
   platforms: PlatformKey[];
   availability: Availability;
   github: GithubLinks;
+  /** Card colour as #rrggbb: the admin override, else the icon's colour; null for a neutral card. */
+  tone: string | null;
   isFeatured?: boolean;
   sortOrder?: number;
   privacyPolicy?: string;

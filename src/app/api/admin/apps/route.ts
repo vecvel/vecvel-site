@@ -9,6 +9,7 @@ import {
   sanitizeAvailability,
   sanitizeGithub,
 } from "@/lib/platforms";
+import { isHexColour } from "@/lib/tone";
 
 export const GET = withAdminAuth(async (request: NextRequest) => {
   try {
@@ -63,6 +64,7 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
       longDescription,
       availability: rawAvailability,
       github,
+      toneOverride,
       category = "app",
       version,
       versionMode = "public",
@@ -108,6 +110,9 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
         platforms: platformList,
         availability,
         github: sanitizeGithub(github),
+        toneOverride: isHexColour(toneOverride)
+          ? toneOverride.toLowerCase()
+          : null,
         category,
         version: version || "1.0.0",
         versionMode,
