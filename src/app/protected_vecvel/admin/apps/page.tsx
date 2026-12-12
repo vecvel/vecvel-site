@@ -52,6 +52,10 @@ interface AppItem {
   updatedAt: string;
 }
 
+/** True when the icon is an image path or URL rather than empty. */
+const hasIconImage = (icon?: string | null) =>
+  Boolean(icon?.startsWith("http") || icon?.startsWith("/"));
+
 export default function AppsAdminPage() {
   const [apps, setApps] = useState<AppItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -598,9 +602,13 @@ export default function AppsAdminPage() {
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded bg-muted flex items-center justify-center font-bold text-xs overflow-hidden border border-border shrink-0">
-                            {app.icon?.startsWith("http") ||
-                            app.icon?.startsWith("/") ? (
+                          <div
+                            className={cn(
+                              "h-10 w-10 rounded-[22.5%] flex items-center justify-center font-bold text-xs overflow-hidden shrink-0",
+                              !hasIconImage(app.icon) && "bg-muted",
+                            )}
+                          >
+                            {hasIconImage(app.icon) ? (
                               <img
                                 src={app.icon}
                                 alt=""

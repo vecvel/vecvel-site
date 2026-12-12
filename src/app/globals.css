@@ -221,6 +221,12 @@
     outline: none;
   }
 
+  /* No grey box over links and buttons when tapped on iOS; cards give their
+     own press feedback instead. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
   }
@@ -493,6 +499,19 @@ input[type="time"]::-webkit-datetime-edit-text {
   /* Drawn at three times the detail and shown at 160px, so the grain keeps
      fine when the page is zoomed in. */
   background-size: 160px;
+}
+
+/* Card links: a slight press when tapped, and a soft ring for keyboard focus. */
+a.tone-card {
+  transition: transform 0.15s ease;
+}
+a.tone-card:active {
+  transform: scale(0.985);
+}
+a.tone-card:focus-visible {
+  box-shadow:
+    inset 0 1px 0 var(--tone-edge),
+    0 0 0 2px var(--ring);
 }
 
 .tone-card .tone-sub {

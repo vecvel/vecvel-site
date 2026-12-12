@@ -2,10 +2,12 @@ import Image from "next/image";
 import { SVGIcon } from "@/components/common/svg-icon";
 import { cn } from "@/lib/utils";
 
+// Icons are clipped to the iOS corner radius (22.5% of the width), which also
+// trims any square backing baked into an uploaded icon's corners.
 const SIZES = {
-  sm: "h-6 w-6 rounded-xs",
-  md: "h-10 w-10 rounded-sm",
-  lg: "h-16 w-16 rounded-md",
+  sm: "h-6 w-6 rounded-[22.5%]",
+  md: "h-10 w-10 rounded-[22.5%]",
+  lg: "h-16 w-16 rounded-[22.5%]",
 } as const;
 
 interface AppIconProps {
