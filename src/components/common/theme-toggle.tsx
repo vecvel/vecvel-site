@@ -39,7 +39,7 @@ export function ThemeToggle() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 min-w-8 rounded-full border border-border/40 hover:bg-muted/80 focus-visible:ring-0"
+          className="h-8 w-8 min-w-8 rounded-full hover:bg-sidebar-accent focus-visible:ring-0"
           aria-label="Toggle theme"
         >
           {isDark ? (
@@ -51,7 +51,7 @@ export function ThemeToggle() {
       </PopoverPrimitive.Trigger>
       <PopoverContent
         align="end"
-        className="w-40 p-1.5 rounded border bg-popover text-popover-foreground"
+        className="w-40 p-1.5"
       >
         <div className="flex flex-col gap-0.5">
           {options.map((opt) => {
@@ -63,10 +63,10 @@ export function ThemeToggle() {
                 key={opt.value}
                 onClick={() => setTheme(opt.value)}
                 className={cn(
-                  "flex w-full items-center justify-between gap-2 rounded px-2.5 py-2 text-sm font-medium transition-colors hover:bg-muted/80 text-left outline-none",
+                  "flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm font-medium transition-colors text-left outline-none focus-visible:bg-sidebar-accent/60",
                   isActive
-                    ? "bg-muted/50 text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "bg-sidebar-accent text-foreground"
+                    : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
                 )}
               >
                 <span className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export function ThemeToggle() {
                   {opt.label}
                 </span>
                 {isActive && (
-                  <Check className="h-4 w-4 shrink-0 text-primary" />
+                  <Check className="h-4 w-4 shrink-0 text-copper" />
                 )}
               </button>
             );

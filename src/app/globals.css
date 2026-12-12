@@ -514,6 +514,31 @@ input[type="time"]::-webkit-datetime-edit-text {
   background-blend-mode: overlay, normal, normal;
 }
 
+/* Menus and popovers: the frame's frost, lifted off the page with a soft
+   shadow instead of a border. Everything is in the background, not in
+   pseudo-elements, so scrolling menus still scroll. */
+.menu-surface {
+  border: 0;
+  color: var(--foreground);
+  background-color: var(--frame-top);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, var(--frame-sheen) 0%, transparent 55%),
+    linear-gradient(135deg, var(--frame-top), var(--frame-bottom));
+  background-blend-mode: overlay, normal, normal;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 12px 32px -10px rgb(42 29 20 / 28%),
+    0 2px 6px -2px rgb(42 29 20 / 12%);
+}
+
+.dark .menu-surface {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    0 14px 36px -10px rgb(0 0 0 / 60%),
+    0 2px 6px -2px rgb(0 0 0 / 40%);
+}
+
 /* Plain cards: the same frost in a very pale copper, with the theme's text
    colours, so cards without their own colour match the rest. */
 .tone-surface {
