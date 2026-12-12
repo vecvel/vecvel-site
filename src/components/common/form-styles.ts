@@ -7,6 +7,6 @@ export const fieldClass =
 export const labelClass =
   "mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground";
 
-/** Square copper icon tile on a card. */
+/** Square graphite icon tile on a card. */
 export const iconTileClass =
-  "copper-chip flex shrink-0 items-center justify-center rounded-sm";
+  "accent-chip flex shrink-0 items-center justify-center rounded-sm";

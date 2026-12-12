@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["productivity", "utilities", "developer", "software"],
     lang: "en-US",
     dir: "ltr",
-    background_color: "#fdfbf9",
-    theme_color: "#f5efea",
+    background_color: "#fbfbfc",
+    theme_color: "#f4f5f7",
     icons: [
       {
         src: "/logo.png",

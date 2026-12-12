@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Title block at the top of every public page: a frosted copper panel. */
+/** Title block at the top of every public page: a deep graphite panel. */
 export function PageHeader({
   title,
   description,

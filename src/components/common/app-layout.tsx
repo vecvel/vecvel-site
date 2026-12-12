@@ -30,7 +30,7 @@ export function AppLayout({
   if (!isMounted) {
     return (
       <div className="frame-surface fixed inset-0 z-100 flex flex-col items-center justify-center animate-in fade-in duration-500">
-        <div className="tone-card hero-tone mb-6 rounded-2xl p-5 animate-pulse">
+        <div className="ios-pill mb-6 rounded-2xl p-5 animate-pulse">
           <Image
             src="/logo-transparent.png"
             alt={`${APP_NAME} Logo`}
@@ -46,7 +46,7 @@ export function AppLayout({
           <TextLogo />
         </div>
         <div className="mt-8 h-1 w-28 overflow-hidden rounded-full bg-sidebar-accent">
-          <div className="loading-bar h-full w-1/3 rounded-full bg-[#b4652f] dark:bg-[#e0a77f]" />
+          <div className="loading-bar h-full w-1/3 rounded-full bg-foreground" />
         </div>
       </div>
     );
@@ -54,7 +54,7 @@ export function AppLayout({
 
   return (
     <SidebarProvider>
-      {/* The frame (sidebar and header) is one frosted copper surface with no
+      {/* The frame (sidebar and header) is one frosted graphite surface with no
           lines; the page content is a rounded canvas set into it. From md up
           the canvas scrolls on its own so its corners stay in place. */}
       <div className="frame-surface animate-in fade-in duration-700 flex min-h-dvh w-full md:h-dvh md:overflow-hidden">

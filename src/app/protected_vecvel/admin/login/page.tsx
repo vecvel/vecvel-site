@@ -42,7 +42,7 @@ export default function AdminLoginPage() {
     <main className="frame-surface flex min-h-dvh items-center justify-center px-4 py-12">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center space-y-3">
-          <div className="tone-card hero-tone inline-flex h-16 w-16 items-center justify-center rounded-2xl">
+          <div className="ios-pill inline-flex h-16 w-16 items-center justify-center rounded-2xl">
             <Image
               src="/logo.png"
               alt="Vecvel Logo"

@@ -69,7 +69,7 @@ function resolveValueIcon(name?: string) {
 }
 
 // Card colour for a value, from the colour name in its text-* class
-// (e.g. "text-green-500"). Unknown or missing colours use copper.
+// (e.g. "text-green-500"). Unknown or missing colours use slate.
 const VALUE_TONES: Record<string, string> = {
   green: "#22c55e",
   emerald: "#10b981",
@@ -91,7 +91,7 @@ const VALUE_TONES: Record<string, string> = {
 
 function valueTone(colorClass?: string) {
   const name = colorClass?.match(/(?:text|bg)-([a-z]+)-\d+/)?.[1];
-  return (name && VALUE_TONES[name]) || "#b4652f";
+  return (name && VALUE_TONES[name]) || "#64748b";
 }
 
 export default function AboutPage({ dynamicData }: AboutPageProps) {
@@ -150,7 +150,7 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
       {values.length > 0 && (
         <section className="space-y-6">
           <h2 className="text-xl font-bold tracking-tight flex items-center gap-2">
-            <Award className="h-5 w-5 text-copper" />
+            <Award className="h-5 w-5 text-highlight" />
             <span>Our Core Values</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -184,7 +184,7 @@ export default function AboutPage({ dynamicData }: AboutPageProps) {
       {vision && (
         <section className="space-y-4">
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <Globe className="h-5 w-5 text-copper" />
+            <Globe className="h-5 w-5 text-highlight" />
             <span>{vision.heading || "Our Vision"}</span>
           </h2>
           <Card>

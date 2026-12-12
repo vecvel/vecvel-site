@@ -156,8 +156,8 @@ function NavList({
                     className={cn(
                       "flex h-9 items-center gap-2.5 rounded-sm px-1.5 text-sm",
                       active
-                        ? "bg-sidebar-accent text-foreground"
-                        : "text-muted-foreground",
+                        ? "ios-pill text-foreground font-medium"
+                        : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground",
                     )}
                   >
                     <span

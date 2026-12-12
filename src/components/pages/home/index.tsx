@@ -17,6 +17,7 @@ import type { CatalogCounts } from "@/lib/dynamic-data";
 import { PLATFORM_LIST, PLATFORMS, type PlatformKey } from "@/lib/platforms";
 import { toneStyle } from "@/lib/tone";
 import { CATEGORY_LABEL, type Item, listPath } from "@/types/apps";
+import { HeroArt } from "./hero-art";
 
 interface HomeProps {
   siteSettings?: Record<string, string>;
@@ -87,8 +88,9 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
   return (
     <div className="space-y-12 pb-12 animate-fade-in">
       <section>
-        <div className="tone-card hero-tone w-full rounded-md p-7 sm:p-12 flex flex-col justify-between">
-          <div className="space-y-6">
+        <div className="tone-card hero-tone w-full rounded-md p-7 sm:p-12 flex flex-col justify-between lg:min-h-[26rem]">
+          <HeroArt className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[46%] [mask-image:linear-gradient(to_right,transparent,black_30%)] lg:block" />
+          <div className="relative space-y-6 lg:max-w-[52%]">
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.08] text-balance">
                 {tagline}
@@ -124,7 +126,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="relative mt-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="tone-sub text-xs font-medium">Available on</span>
               <div className="-my-1.5 flex items-center gap-1">
@@ -210,7 +212,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
           <div className="space-y-6 text-left">
             <h2 className="text-3xl font-extrabold font-display leading-tight">
               {trustHeading} <br />
-              <span className="text-copper">{trustHeadingHighlight}</span>
+              <span className="text-highlight">{trustHeadingHighlight}</span>
             </h2>
             <p className="tone-sub text-lg font-medium leading-relaxed">
               {trustDescription}
@@ -218,7 +220,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             <ul className="space-y-4">
               {featuresList.map((text, i) => (
                 <li key={i} className="flex items-start gap-3 font-semibold">
-                  <div className="copper-chip mt-0.5 flex h-5 w-5 items-center justify-center rounded-xs">
+                  <div className="accent-chip mt-0.5 flex h-5 w-5 items-center justify-center rounded-xs">
                     <Check className="w-3 h-3" />
                   </div>
                   {text}

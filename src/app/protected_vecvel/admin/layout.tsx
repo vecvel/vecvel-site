@@ -54,7 +54,7 @@ function NavLinkItem({
       className={cn(
         "group flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium transition-all duration-200",
         isActive
-          ? "bg-sidebar-accent text-foreground font-semibold"
+          ? "ios-pill text-foreground font-semibold"
           : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
       )}
     >
@@ -123,7 +123,7 @@ function Sidebar({
   return (
     <aside className="fixed inset-y-0 left-0 z-30 flex w-72 flex-col">
       <div className="flex shrink-0 items-center gap-3 px-5 py-4">
-        <div className="tone-card hero-tone flex h-9 w-9 items-center justify-center rounded-lg shrink-0">
+        <div className="ios-pill flex h-9 w-9 items-center justify-center rounded-lg shrink-0">
           <Image
             src="/logo.png"
             alt="Vecvel Logo"
@@ -266,7 +266,7 @@ function MobileSidebar({
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="tone-card hero-tone flex h-9 w-9 items-center justify-center rounded-lg shrink-0">
+                <div className="ios-pill flex h-9 w-9 items-center justify-center rounded-lg shrink-0">
                   <Image
                     src="/logo.png"
                     alt="Vecvel Logo"
@@ -314,7 +314,7 @@ function MobileSidebar({
                           className={cn(
                             "relative flex items-center gap-3 rounded px-3 py-2.5 text-sm font-medium transition-all duration-200",
                             active
-                              ? "bg-sidebar-accent text-foreground font-semibold"
+                              ? "ios-pill text-foreground font-semibold"
                               : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
                           )}
                         >
@@ -457,7 +457,7 @@ export default function AdminLayout({
   }
 
   return (
-    // Same shell as the public site: a frosted copper frame around a rounded
+    // Same shell as the public site: a frosted graphite frame around a rounded
     // canvas that scrolls on its own from md up.
     <div className="frame-surface min-h-dvh text-foreground md:h-dvh md:overflow-hidden md:py-2 md:pr-2 md:pl-72">
       <div className="hidden md:block">

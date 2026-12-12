@@ -49,10 +49,7 @@ export function ThemeToggle() {
           )}
         </Button>
       </PopoverPrimitive.Trigger>
-      <PopoverContent
-        align="end"
-        className="w-40 p-1.5"
-      >
+      <PopoverContent align="end" className="w-40 p-1.5">
         <div className="flex flex-col gap-0.5">
           {options.map((opt) => {
             const Icon = opt.icon;
@@ -65,7 +62,7 @@ export function ThemeToggle() {
                 className={cn(
                   "flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm font-medium transition-colors text-left outline-none focus-visible:bg-sidebar-accent/60",
                   isActive
-                    ? "bg-sidebar-accent text-foreground"
+                    ? "ios-pill text-foreground"
                     : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
                 )}
               >
@@ -74,7 +71,7 @@ export function ThemeToggle() {
                   {opt.label}
                 </span>
                 {isActive && (
-                  <Check className="h-4 w-4 shrink-0 text-copper" />
+                  <Check className="h-4 w-4 shrink-0 text-highlight" />
                 )}
               </button>
             );

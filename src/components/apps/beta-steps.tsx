@@ -70,7 +70,7 @@ export function BetaSteps({ app }: { app: Item }) {
                   className="tone-card tone-surface flex flex-col gap-3 rounded-md p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="copper-chip flex h-9 w-9 items-center justify-center rounded-sm">
+                    <span className="accent-chip flex h-9 w-9 items-center justify-center rounded-sm">
                       {step.icon}
                     </span>
                     <span className="text-xs font-medium text-muted-foreground">
