@@ -8,13 +8,15 @@ import {
   Smartphone,
 } from "lucide-react";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { AppGrid } from "@/components/apps/app-card";
 import { SectionHeader } from "@/components/apps/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { APP_NAME, APP_SUB_TAGLINE, APP_TAGLINE } from "@/data/constants";
 import type { CatalogCounts } from "@/lib/dynamic-data";
-import { PLATFORM_LIST, type PlatformKey } from "@/lib/platforms";
+import { PLATFORM_LIST, PLATFORMS, type PlatformKey } from "@/lib/platforms";
+import { toneStyle } from "@/lib/tone";
 import { CATEGORY_LABEL, type Item, listPath } from "@/types/apps";
 
 interface HomeProps {
@@ -125,15 +127,12 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
 
           <div className="relative z-10 pt-8 mt-10 border-t border-border/40 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="whitespace-nowrap text-xs font-medium text-muted-foreground">
-                Available on
-              </span>
               <div className="flex items-center gap-1.5">
                 {livePlatforms.map(({ key, label, icon: Icon }) => (
                   <Link
                     key={key}
                     href={platformHref(key)}
-                    className="p-1.5 rounded-sm bg-surface text-muted-foreground"
+                    className="p-1.5 text-muted-foreground"
                     title={`${label} apps`}
                   >
                     <Icon className="w-5 h-5" />
@@ -171,15 +170,16 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             {livePlatforms.map(({ key, label, icon: Icon }) => (
               <div
                 key={key}
-                className="flex h-full flex-col gap-3 rounded-md bg-surface p-5"
+                className="tone-card flex h-full flex-col gap-3 rounded-md p-5"
+                style={toneStyle(PLATFORMS[key].tone) as CSSProperties}
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-surface-field">
+                  <span className="tone-chip flex h-10 w-10 items-center justify-center rounded-sm">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="font-semibold">{label}</h3>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="tone-sub text-sm leading-relaxed">
                   {describe(key)}
                 </p>
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
@@ -190,11 +190,11 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
                       <Link
                         key={category}
                         href={listPath(category, key)}
-                        className="inline-flex h-9 items-center gap-2 rounded-sm bg-surface-field px-3 text-xs font-medium"
+                        className="tone-chip inline-flex h-9 items-center gap-2 rounded-sm px-3 text-xs font-medium"
                       >
                         <CategoryIcon className="h-3.5 w-3.5" />
                         {CATEGORY_LABEL[category].title}
-                        <span className="text-muted-foreground">{count}</span>
+                        <span className="tone-sub">{count}</span>
                       </Link>
                     );
                   })}

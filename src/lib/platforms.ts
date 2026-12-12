@@ -29,6 +29,8 @@ export interface PlatformInfo {
   actionLabel: string;
   /** Shorter button text for narrow screens. */
   shortLabel: string;
+  /** Brand colour behind the platform's card tone (lib/tone.ts); null for neutral. */
+  tone: string | null;
 }
 
 export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
@@ -39,6 +41,7 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     storeLabel: "Google Play",
     actionLabel: "Get on Google Play",
     shortLabel: "Google Play",
+    tone: "#3ddc84",
   },
   ios: {
     key: "ios",
@@ -47,6 +50,7 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     storeLabel: "App Store",
     actionLabel: "Get on App Store",
     shortLabel: "App Store",
+    tone: "#5856d6",
   },
   macos: {
     key: "macos",
@@ -55,6 +59,7 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     storeLabel: "Download",
     actionLabel: "Download for Mac",
     shortLabel: "Download",
+    tone: null,
   },
   windows: {
     key: "windows",
@@ -63,6 +68,7 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     storeLabel: "Download",
     actionLabel: "Download for Windows",
     shortLabel: "Download",
+    tone: "#0078d4",
   },
   linux: {
     key: "linux",
@@ -71,6 +77,7 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     storeLabel: "Download",
     actionLabel: "Download for Linux",
     shortLabel: "Download",
+    tone: "#fcc624",
   },
   web: {
     key: "web",
@@ -79,6 +86,7 @@ export const PLATFORMS: Record<PlatformKey, PlatformInfo> = {
     storeLabel: "Browser",
     actionLabel: "Open in browser",
     shortLabel: "Open",
+    tone: "#14b8a6",
   },
 };
 
