@@ -13,7 +13,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="tone-card hero-tone space-y-2 rounded-md px-6 py-7 sm:px-10 sm:py-9">
+    <header className="tone-card hero-tone space-y-2 rounded-md p-6 sm:p-10">
       <h1 className="flex items-center gap-3 text-2xl font-extrabold tracking-tight font-display sm:text-4xl">
         {icon}
         {title}

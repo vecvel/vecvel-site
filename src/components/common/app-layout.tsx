@@ -50,21 +50,24 @@ export function AppLayout({
 
   if (!isMounted) {
     return (
-      <div className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-background animate-in fade-in duration-500">
-        <div className="relative mb-6 animate-pulse">
+      <div className="frame-surface fixed inset-0 z-100 flex flex-col items-center justify-center animate-in fade-in duration-500">
+        <div className="tone-card hero-tone mb-6 rounded-2xl p-5 animate-pulse">
           <Image
             src="/logo-transparent.png"
             alt={`${APP_NAME} Logo`}
-            width={80}
-            height={80}
+            width={64}
+            height={64}
             priority
             fetchPriority="high"
             loading="eager"
             className="dark:invert"
           />
         </div>
-        <div className="scale-150 mb-8 opacity-50">
+        <div className="scale-125">
           <TextLogo />
+        </div>
+        <div className="mt-8 h-1 w-28 overflow-hidden rounded-full bg-sidebar-accent">
+          <div className="loading-bar h-full w-1/3 rounded-full bg-[#b4652f] dark:bg-[#e0a77f]" />
         </div>
       </div>
     );

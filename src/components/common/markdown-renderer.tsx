@@ -37,6 +37,7 @@ export function MarkdownRenderer({
         prose-pre:bg-muted/60 prose-pre:border prose-pre:border-border prose-pre:rounded prose-pre:p-3
         prose-hr:my-6 prose-hr:border-border
         prose-a:text-primary prose-a:underline hover:prose-a:text-primary/80
+        [&>:first-child]:mt-0 [&>:last-child]:mb-0
         ${className}`}
       // biome-ignore lint/security/noDangerouslySetInnerHtml: content is written by admins in the CMS
       dangerouslySetInnerHTML={{ __html: html }}
