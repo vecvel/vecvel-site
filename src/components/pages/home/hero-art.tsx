@@ -69,10 +69,25 @@ function TileGlyph({ glyph }: { glyph: Glyph }) {
   }
 }
 
-/**
- * `icons` are the platform icons to scatter over the tiles, nearest the
- * device first; tiles without one keep an abstract app glyph.
- */
+// Platform icons flung out from the burst like shards: loose in the
+// background at different sizes and angles, the far ones blurred and faint.
+const SHARDS: {
+  x: number;
+  y: number;
+  size: number;
+  angle: number;
+  opacity: number;
+  blur?: boolean;
+}[] = [
+  { x: 150, y: 20, size: 34, angle: -16, opacity: 0.42 },
+  { x: 236, y: -34, size: 22, angle: 14, opacity: 0.3, blur: true },
+  { x: 438, y: -12, size: 30, angle: 18, opacity: 0.4 },
+  { x: 540, y: 128, size: 38, angle: -12, opacity: 0.46 },
+  { x: 512, y: 300, size: 24, angle: 22, opacity: 0.28, blur: true },
+  { x: 92, y: 250, size: 28, angle: 10, opacity: 0.3, blur: true },
+];
+
+/** `icons` are the platform icons to scatter around the burst. */
 export function HeroArt({
   className,
   icons = [],
@@ -80,10 +95,6 @@ export function HeroArt({
   className?: string;
   icons?: IconType[];
 }) {
-  // Inner tiles first, so the clearest tiles get the icons.
-  const order = [2, 3, 1, 4, 0, 5];
-  const iconFor = (index: number) => icons[order.indexOf(index)];
-
   return (
     <svg
       viewBox="0 -60 580 430"
@@ -169,8 +180,7 @@ export function HeroArt({
         </g>
 
         <g transform="translate(292 350)">
-          {TILES.map((tile, index) => {
-            const Icon = iconFor(index);
+          {TILES.map((tile) => {
             return (
               <g
                 key={tile.angle}
@@ -205,27 +215,33 @@ export function HeroArt({
                   opacity=".9"
                   filter="url(#hero-softer)"
                 />
-                {Icon ? (
-                  <>
-                    <Icon
-                      x={18}
-                      y={30}
-                      size={60}
-                      fill="#1f2125"
-                      opacity=".5"
-                      filter="url(#hero-softer)"
-                    />
-                    <Icon x={18} y={30} size={60} fill="#26292e" />
-                  </>
-                ) : (
-                  <g fill="url(#hero-glyph)" opacity=".85">
-                    <TileGlyph glyph={tile.glyph} />
-                  </g>
-                )}
+                <g fill="url(#hero-glyph)" opacity=".85">
+                  <TileGlyph glyph={tile.glyph} />
+                </g>
               </g>
             );
           })}
         </g>
+
+        {icons.length > 0 &&
+          SHARDS.map((shard, i) => {
+            const Icon = icons[i % icons.length];
+            return (
+              <g
+                key={`${shard.x}-${shard.y}`}
+                transform={`translate(${shard.x} ${shard.y}) rotate(${shard.angle})`}
+                opacity={shard.opacity}
+                filter={shard.blur ? "url(#hero-softer)" : undefined}
+              >
+                <Icon
+                  x={-shard.size / 2}
+                  y={-shard.size / 2}
+                  size={shard.size}
+                  fill="#e9ecf0"
+                />
+              </g>
+            );
+          })}
 
         <g transform="translate(250 110) rotate(-8)">
           <rect
