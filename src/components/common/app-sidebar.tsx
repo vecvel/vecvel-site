@@ -36,7 +36,6 @@ interface NavItem {
   title: string;
   href: string;
   icon: ComponentType<{ className?: string }>;
-  count?: number;
   /** Decides whether this item is the current page. */
   isActive: (pathname: string, params: URLSearchParams) => boolean;
 }
@@ -68,14 +67,12 @@ function categoryGroup(
         title: `All ${many}`,
         href: listPath(category),
         icon: category === "game" ? Gamepad2 : LayoutGrid,
-        count: counts.all,
         isActive: listFilter(base),
       },
       ...PLATFORM_LIST.filter((p) => counts.platforms[p.key] > 0).map((p) => ({
         title: p.label,
         href: listPath(category, p.key),
         icon: p.icon,
-        count: counts.platforms[p.key],
         isActive: listFilter(base, p.key),
       })),
     ],
@@ -169,11 +166,6 @@ function NavList({
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <span className="truncate">{item.title}</span>
-                    {item.count !== undefined ? (
-                      <span className="ml-auto text-[11px] text-muted-foreground">
-                        {item.count}
-                      </span>
-                    ) : null}
                   </Link>
                 </li>
               );
