@@ -90,6 +90,10 @@ export function HeroArt({ className }: { className?: string }) {
           <stop offset="0" stopColor="#fff" stopOpacity=".5" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
+        <linearGradient id="hero-sheen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity=".06" />
+          <stop offset=".7" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
         <radialGradient id="hero-glow" cx=".5" cy=".5" r=".5">
           <stop offset="0" stopColor="#e9ecf0" stopOpacity=".45" />
           <stop offset="1" stopColor="#e9ecf0" stopOpacity="0" />
@@ -234,10 +238,9 @@ export function HeroArt({ className }: { className?: string }) {
             x={10}
             y={10}
             width={108}
-            height={90}
+            height={176}
             rx={22}
-            fill="#fff"
-            opacity=".07"
+            fill="url(#hero-sheen)"
           />
         </g>
 
