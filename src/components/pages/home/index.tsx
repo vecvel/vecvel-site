@@ -85,9 +85,9 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
     platformDefaults[key];
 
   return (
-    <div className="space-y-16 pb-12 animate-fade-in">
+    <div className="space-y-12 pb-12 animate-fade-in">
       <section>
-        <div className="tone-card hero-tone w-full rounded-md px-7 pb-7 pt-6 sm:px-12 sm:pb-12 sm:pt-10 flex flex-col justify-between">
+        <div className="tone-card hero-tone w-full rounded-md p-7 sm:p-12 flex flex-col justify-between">
           <div className="space-y-6">
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.08] text-balance">
@@ -124,9 +124,10 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
             </div>
           </div>
 
-          <div className="pt-8 mt-10 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-1.5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="tone-sub text-xs font-medium">Available on</span>
+              <div className="-my-1.5 flex items-center gap-1">
                 {livePlatforms.map(({ key, label, icon: Icon }) => (
                   <Link
                     key={key}
