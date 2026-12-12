@@ -1,6 +1,7 @@
 // Home hero illustration: a fan of frosted app tiles bursting out from behind
 // a device that shows the Vecvel mountain, in graphite and silver with
-// airbrushed shadows and film grain. Pure SVG, no images.
+// airbrushed shadows and film grain. Pure SVG, no images. The hero fades it
+// out towards every edge, so it reads as background and never ends in a cut.
 
 type Glyph = "circle" | "bars" | "wave" | "grid" | "dot";
 
@@ -66,7 +67,7 @@ function TileGlyph({ glyph }: { glyph: Glyph }) {
 export function HeroArt({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 520 400"
+      viewBox="0 -30 580 440"
       preserveAspectRatio="xMidYMid slice"
       className={className}
       aria-hidden="true"
@@ -228,8 +229,10 @@ export function HeroArt({ className }: { className?: string }) {
         />
 
         <rect
-          width="520"
-          height="400"
+          x="-40"
+          y="-80"
+          width="640"
+          height="500"
           filter="url(#hero-grain)"
           opacity=".35"
           style={{ mixBlendMode: "overlay" }}

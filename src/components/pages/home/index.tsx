@@ -89,7 +89,7 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
     <div className="space-y-12 pb-12 animate-fade-in">
       <section>
         <div className="tone-card hero-tone w-full rounded-md p-7 sm:p-12 flex flex-col justify-between lg:min-h-[26rem]">
-          <HeroArt className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[46%] [mask-image:linear-gradient(to_right,transparent,black_30%)] lg:block" />
+          <HeroArt className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[60%] [mask-image:radial-gradient(closest-side_at_56%_50%,black_50%,transparent_100%)] lg:block" />
           <div className="relative space-y-6 lg:max-w-[52%]">
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.08] text-balance">
