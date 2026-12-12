@@ -4,17 +4,19 @@
 // fits inside its frame, and the grain sits on the shapes only, so nothing
 // ends in a hard edge.
 
+import type { IconType } from "react-icons";
+
 type Glyph = "circle" | "bars" | "wave" | "grid" | "dot";
 
 // Outer tiles are fainter, so the fan fades out towards its edges instead of
 // ending in a cut.
 const TILES: { angle: number; glyph: Glyph; opacity: number }[] = [
-  { angle: -62, glyph: "circle", opacity: 0.32 },
-  { angle: -44, glyph: "bars", opacity: 0.5 },
+  { angle: -62, glyph: "circle", opacity: 0.4 },
+  { angle: -44, glyph: "bars", opacity: 0.6 },
   { angle: -26, glyph: "wave", opacity: 0.75 },
   { angle: 18, glyph: "grid", opacity: 0.75 },
-  { angle: 38, glyph: "dot", opacity: 0.5 },
-  { angle: 58, glyph: "bars", opacity: 0.32 },
+  { angle: 38, glyph: "dot", opacity: 0.6 },
+  { angle: 58, glyph: "bars", opacity: 0.4 },
 ];
 
 const RAYS = [
@@ -67,7 +69,21 @@ function TileGlyph({ glyph }: { glyph: Glyph }) {
   }
 }
 
-export function HeroArt({ className }: { className?: string }) {
+/**
+ * `icons` are the platform icons to scatter over the tiles, nearest the
+ * device first; tiles without one keep an abstract app glyph.
+ */
+export function HeroArt({
+  className,
+  icons = [],
+}: {
+  className?: string;
+  icons?: IconType[];
+}) {
+  // Inner tiles first, so the clearest tiles get the icons.
+  const order = [2, 3, 1, 4, 0, 5];
+  const iconFor = (index: number) => icons[order.indexOf(index)];
+
   return (
     <svg
       viewBox="0 -60 580 430"
@@ -153,45 +169,62 @@ export function HeroArt({ className }: { className?: string }) {
         </g>
 
         <g transform="translate(292 350)">
-          {TILES.map((tile) => (
-            <g
-              key={tile.angle}
-              transform={`rotate(${tile.angle}) translate(-48 -270)`}
-              opacity={tile.opacity}
-            >
-              <rect
-                x={4}
-                y={14}
-                width={96}
-                height={150}
-                rx={24}
-                fill="#000"
-                opacity=".14"
-                filter="url(#hero-soft)"
-              />
-              <rect width={96} height={150} rx={24} fill="url(#hero-tile)" />
-              <rect
-                width={96}
-                height={150}
-                rx={24}
-                fill="none"
-                stroke="#fff"
-                strokeOpacity=".35"
-              />
-              <ellipse
-                cx={48}
-                cy={60}
-                rx={26}
-                ry={18}
-                fill="url(#hero-glyph)"
-                opacity=".9"
-                filter="url(#hero-softer)"
-              />
-              <g fill="url(#hero-glyph)" opacity=".85">
-                <TileGlyph glyph={tile.glyph} />
+          {TILES.map((tile, index) => {
+            const Icon = iconFor(index);
+            return (
+              <g
+                key={tile.angle}
+                transform={`rotate(${tile.angle}) translate(-48 -270)`}
+                opacity={tile.opacity}
+              >
+                <rect
+                  x={4}
+                  y={14}
+                  width={96}
+                  height={150}
+                  rx={24}
+                  fill="#000"
+                  opacity=".14"
+                  filter="url(#hero-soft)"
+                />
+                <rect width={96} height={150} rx={24} fill="url(#hero-tile)" />
+                <rect
+                  width={96}
+                  height={150}
+                  rx={24}
+                  fill="none"
+                  stroke="#fff"
+                  strokeOpacity=".35"
+                />
+                <ellipse
+                  cx={48}
+                  cy={60}
+                  rx={26}
+                  ry={18}
+                  fill="url(#hero-glyph)"
+                  opacity=".9"
+                  filter="url(#hero-softer)"
+                />
+                {Icon ? (
+                  <>
+                    <Icon
+                      x={18}
+                      y={30}
+                      size={60}
+                      fill="#1f2125"
+                      opacity=".5"
+                      filter="url(#hero-softer)"
+                    />
+                    <Icon x={18} y={30} size={60} fill="#26292e" />
+                  </>
+                ) : (
+                  <g fill="url(#hero-glyph)" opacity=".85">
+                    <TileGlyph glyph={tile.glyph} />
+                  </g>
+                )}
               </g>
-            </g>
-          ))}
+            );
+          })}
         </g>
 
         <g transform="translate(250 110) rotate(-8)">

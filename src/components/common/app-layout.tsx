@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AppSidebar } from "@/components/common/app-sidebar";
 import { useCanvasScrollReset } from "@/components/common/use-canvas-scroll-reset";
@@ -30,22 +29,22 @@ export function AppLayout({
   if (!isMounted) {
     return (
       <div className="frame-surface fixed inset-0 z-100 flex flex-col items-center justify-center animate-in fade-in duration-500">
-        <Image
-          src="/logo-transparent.png"
-          alt=""
-          width={72}
-          height={72}
-          priority
-          fetchPriority="high"
-          loading="eager"
-          className="mb-4 animate-pulse brightness-0 dark:invert"
-        />
-        <p className="font-display text-4xl font-extrabold tracking-tight text-foreground">
-          {APP_NAME}
-        </p>
-        <div className="mt-8 h-1 w-28 overflow-hidden rounded-full bg-sidebar-accent">
-          <div className="loading-bar h-full w-1/3 rounded-full bg-foreground" />
-        </div>
+        {/* The logo's mountain, traced as an outline and then filled, on a loop. */}
+        <svg
+          viewBox="225 263 570 450"
+          className="logo-loader h-16 w-20 text-foreground"
+          role="img"
+          aria-label={`Loading ${APP_NAME}`}
+        >
+          <path
+            d="M245 693 462 283l66 121 46-81 201 370z"
+            pathLength={100}
+            fill="currentColor"
+            stroke="currentColor"
+            strokeWidth={16}
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     );
   }

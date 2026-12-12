@@ -50,9 +50,6 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
   const totalFor = (key: PlatformKey) =>
     counts.app.platforms[key] + counts.game.platforms[key];
   const livePlatforms = PLATFORM_LIST.filter((p) => totalFor(p.key) > 0);
-  // Hero icons go to the platform's apps, or to its games when it only has games.
-  const platformHref = (key: PlatformKey) =>
-    listPath(counts.app.platforms[key] > 0 ? "app" : "game", key);
   // Each platform card links to its apps and its games separately.
   const platformLinks = (key: PlatformKey) =>
     (["app", "game"] as const)
@@ -66,8 +63,11 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
   return (
     <div className="space-y-12 pb-12 animate-fade-in">
       <section>
-        <div className="tone-card hero-tone w-full rounded-md p-7 sm:p-12 flex flex-col justify-between lg:min-h-[26rem]">
-          <HeroArt className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[62%] lg:block" />
+        <div className="tone-card hero-tone w-full rounded-md p-7 sm:p-12 flex flex-col justify-center lg:min-h-[26rem]">
+          <HeroArt
+            icons={livePlatforms.map((p) => p.icon)}
+            className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[62%] lg:block"
+          />
           <div className="relative space-y-6 lg:max-w-[52%]">
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.08] text-balance">
@@ -88,10 +88,9 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
                     .getElementById("products")
                     ?.scrollIntoView({ behavior: "smooth", block: "start" })
                 }
-                className="tone-button rounded-sm font-semibold gap-2 text-sm sm:text-base px-5 py-2.5 hover:opacity-90"
+                className="tone-button rounded-sm font-semibold text-sm sm:text-base px-5 py-2.5 hover:opacity-90"
               >
-                <span>Explore Products</span>
-                <ArrowRight className="w-4 h-4" />
+                Explore Products
               </Button>
               <Button
                 asChild
@@ -99,27 +98,8 @@ const Index = ({ siteSettings = {}, featuredApps = [], counts }: HomeProps) => {
                 size="sm"
                 className="tone-sub rounded-sm text-xs h-9 hover:bg-transparent hover:text-inherit"
               >
-                <Link href="/about">About Vecvel →</Link>
+                <Link href="/about">About Vecvel</Link>
               </Button>
-            </div>
-          </div>
-
-          <div className="relative mt-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="tone-sub text-xs font-medium">Available on</span>
-              <div className="-my-1.5 flex items-center gap-1">
-                {livePlatforms.map(({ key, label, icon: Icon }) => (
-                  <Link
-                    key={key}
-                    href={platformHref(key)}
-                    className="tone-sub p-1.5"
-                    title={`${label} apps`}
-                  >
-                    <Icon className="w-5 h-5" />
-                    <span className="sr-only">{label} apps</span>
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
         </div>
