@@ -8,7 +8,7 @@ export function ThemeColorMeta() {
 
   useEffect(() => {
     // Matches --theme-color (the top of the frame) in globals.css.
-    const color = resolvedTheme === "dark" ? "#232428" : "#f4f5f7";
+    const color = resolvedTheme === "dark" ? "#282622" : "#f8f6f2";
 
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {

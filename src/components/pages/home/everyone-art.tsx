@@ -27,8 +27,8 @@ export function EveryoneArt({ className }: { className?: string }) {
           <stop offset="1" style={{ stopColor: "var(--art-glyph-b)" }} />
         </linearGradient>
         <linearGradient id="ev-screen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#5b6068" />
-          <stop offset="1" stopColor="#24262b" />
+          <stop offset="0" stopColor="#64625e" />
+          <stop offset="1" stopColor="#2a2824" />
         </linearGradient>
         <radialGradient id="ev-glow" cx=".5" cy=".5" r=".5">
           <stop
@@ -183,7 +183,7 @@ export function EveryoneArt({ className }: { className?: string }) {
             opacity=".14"
             filter="url(#ev-soft)"
           />
-          <rect width="104" height="180" rx="26" fill="#f3f4f6" />
+          <rect width="104" height="180" rx="26" fill="#f7f5f1" />
           <rect
             x="8"
             y="8"
@@ -192,15 +192,15 @@ export function EveryoneArt({ className }: { className?: string }) {
             rx="19"
             fill="url(#ev-screen)"
           />
-          <circle cx="52" cy="72" r="24" fill="#f3f4f6" />
-          <path d="M38 82 47 65l5 8.5 3.7-6L66 82z" fill="#1d1f23" />
+          <circle cx="52" cy="72" r="24" fill="#f7f5f1" />
+          <path d="M38 82 47 65l5 8.5 3.7-6L66 82z" fill="#23211d" />
           <rect
             x="26"
             y="114"
             width="52"
             height="7"
             rx="3.5"
-            fill="#f3f4f6"
+            fill="#f7f5f1"
             opacity=".85"
           />
           <rect
@@ -209,7 +209,7 @@ export function EveryoneArt({ className }: { className?: string }) {
             width="36"
             height="5"
             rx="2.5"
-            fill="#f3f4f6"
+            fill="#f7f5f1"
             opacity=".45"
           />
         </g>

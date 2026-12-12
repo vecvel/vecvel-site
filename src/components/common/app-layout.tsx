@@ -57,7 +57,7 @@ export function AppLayout({
       <div className="frame-surface animate-in fade-in duration-700 flex min-h-dvh w-full md:h-dvh md:overflow-hidden">
         <AppSidebar counts={counts} />
         <div className="flex min-h-0 w-full min-w-0 flex-col">
-          <header className="frame-surface sticky top-0 z-50 flex h-[calc(3.5rem+var(--safe-top))] w-full shrink-0 items-center justify-between gap-4 px-4 pt-(--safe-top) md:static">
+          <header className="frame-surface frame-overlay sticky top-0 z-50 flex h-[calc(3.5rem+var(--safe-top))] w-full shrink-0 items-center justify-between gap-4 px-4 pt-(--safe-top) md:static">
             <div className="md:hidden flex items-center gap-2 ">
               <TextLogo />
             </div>
